@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Exchange Services | Cash Checking Services</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Main Colors - 500 Rps note theme */
+        :root {
+            --primary-color: #2e6f2e;
+            --secondary-color: #4d8c4a;
+            --accent-color: #d4af37;
+            --light-color: #e9f5e9;
+            --dark-color: #1a3d1a;
+            --text-color: #333;
+            --bg-light: #f8f9fa;
+            --bg-dark: #343a40;
+        }
+        
+        /* Global Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: var(--dark-color);
+            font-weight: 600;
+            padding: 10px 25px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c69c22;
+            border-color: #c69c22;
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-scrolled {
+            padding: 8px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Page Header Styles */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 120px 0 50px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/pattern.png');
+            opacity: 0.1;
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .breadcrumb {
+            background: transparent;
+            margin-top: 20px;
+        }
+        
+        .breadcrumb-item a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item a:hover {
+            color: white;
+        }
+        
+        .breadcrumb-item.active {
+            color: white;
+        }
+        
+        /* Currency Exchange Intro */
+        .exchange-intro-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Exchange Calculator */
+        .calculator-section {
+            background: var(--light-color);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .currency-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 10px;
+        }
+        
+        .exchange-form .form-control, .exchange-form .form-select {
+            padding: 12px;
+            height: auto;
+            font-size: 1.1rem;
+        }
+        
+        .swap-icon-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        
+        .swap-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .swap-icon:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            transform: rotate(180deg);
+        }
+        
+        .rate-display {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .rate-display .rate-value {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        
+        /* Currency Cards */
+        .currency-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .currency-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .currency-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .currency-flag {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+            border: 3px solid var(--light-color);
+        }
+        
+        .currency-flag img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .currency-name h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .currency-name p {
+            margin: 0;
+            color: #666;
+        }
+        
+        .currency-rates {
+            background-color: var(--light-color);
+            padding: 15px;
+            border-radius: 6px;
+        }
+        
+        .rate-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .rate-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .rate-label {
+            font-weight: 600;
+        }
+        
+        /* Process Steps */
+        .process-card {
+            background-color: white;
+            padding: 30px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            height: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .process-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .process-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--light-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        
+        .process-icon i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+        
+        .process-number {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 30px;
+            height: 30px;
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        .process-card h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        /* FAQ Section */
+        .accordion-item {
+            margin-bottom: 15px;
+            border: none;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .accordion-button {
+            font-weight: 600;
+            padding: 15px 20px;
+            color: var(--primary-color);
+            background-color: white;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            color: var(--primary-color);
+            background-color: var(--light-color);
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+        }
+        
+        /* Rate Table */
+        .rate-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .rate-table .selling-rate {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .rate-table .buying-rate {
+            color: #d62828;
+            font-weight: 600;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/pattern.png');
+            opacity: 0.1;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            padding: 30px;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 20px;
+        }
+        
+        .footer h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer h5 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .social-icons {
+            margin-top: 25px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .footer-contact {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-contact li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        .footer hr {
+            border-color: rgba(255, 255, 255, 0.1);
+            margin: 30px 0;
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0;
+        }
+        
+        .footer-bottom-links {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .footer-bottom-links li {
+            margin-left: 20px;
+        }
+        
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-bottom-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 991px) {
+            .section {
+                padding: 80px 0;
+            }
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            .cta-content h2 {
+                font-size: 2.2rem;
+            }
+            .footer-bottom-links {
+                justify-content: flex-start;
+                margin-top: 15px;
+            }
+            .footer-bottom-links li {
+                margin-left: 0;
+                margin-right: 20px;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .section {
+                padding: 60px 0;
+            }
+            .page-header {
+                padding: 100px 0 40px;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            .calculator-section {
+                padding: 25px;
+            }
+            .process-card {
+                margin-bottom: 20px;
+            }
+        }
+        
+        @media (max-width: 450px) {
+            .section {
+                padding: 40px 0;
+            }
+            .page-header {
+                padding: 80px 0 30px;
+            }
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            .breadcrumb {
+                font-size: 0.9rem;
+            }
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+            .section-header p {
+                font-size: 1rem;
+            }
+            .calculator-section {
+                padding: 20px 15px;
+            }
+            .exchange-form .form-control, .exchange-form .form-select {
+                padding: 10px;
+                font-size: 1rem;
+            }
+            .process-icon {
+                width: 60px;
+                height: 60px;
+            }
+            .process-icon i {
+                font-size: 1.5rem;
+            }
+            .process-number {
+                width: 25px;
+                height: 25px;
+                font-size: 0.9rem;
+            }
+            .process-card h4 {
+                font-size: 1.1rem;
+            }
+            .currency-flag {
+                width: 40px;
+                height: 40px;
+            }
+            .currency-name h3 {
+                font-size: 1.2rem;
+            }
+            .accordion-button {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+            }
+            .cta-content {
+                padding: 20px 15px;
+            }
+            .cta-content h2 {
+                font-size: 1.6rem;
+            }
+            .cta-buttons .btn {
+                width: 100%;
+                margin: 5px 0 !important;
+            }
+        }
+         html,body{
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="Cash Checking Services Logo" height="40">
+                Cash Checking Services
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="currency.html">Rates</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#locations">Locations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <h1>Currency Exchange Services</h1>
+                    <p>Competitive rates for all major world currencies</p>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Currency Exchange</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Currency Exchange Intro -->
+    <section class="section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <div class="section-header">
+                        <h2>Foreign Currency Exchange</h2>
+                        <p>Best rates guaranteed</p>
+                    </div>
+                    <p>Our currency exchange service offers competitive rates on all major world currencies. Whether you're planning international travel, sending money abroad, or converting foreign currency back to Indian Rupees, we provide fast, reliable, and secure exchange services.</p>
+                    <p>We maintain transparent pricing with no hidden fees and offer special rates for bulk exchanges. Our experienced staff ensures that you get the best value for your money.</p>
+                    <div class="mt-4">
+                        <a href="#calculator" class="btn btn-primary">Currency Calculator</a>
+                        <a href="#current-rates" class="btn btn-outline-primary ms-2">View Current Rates</a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="exchange-intro-img">
+                        <img src="images/excahge.webp" alt="Currency Exchange" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Currency Calculator -->
+    <section id="calculator" class="section bg-light">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Currency Calculator</h2>
+                <p>Get real-time exchange rates</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto" data-aos="fade-up">
+                    <div class="calculator-section">
+                        <div class="rate-display mb-4" id="rateDisplay">
+                            <span>Exchange Rate: </span>
+                            <span class="rate-value" id="exchangeRateValue">1 USD = 74.50 INR</span>
+                        </div>
+                        
+                        <form class="exchange-form" id="currencyCalculator">
+                            <div class="mb-4">
+                                <label class="form-label">From</label>
+                                <div class="input-group">
+                                    <select class="form-select" id="fromCurrency">
+                                        <option value="INR" selected>Indian Rupee (INR)</option>
+                                        <option value="USD">US Dollar (USD)</option>
+                                        <option value="EUR">Euro (EUR)</option>
+                                        <option value="GBP">British Pound (GBP)</option>
+                                        <option value="AED">UAE Dirham (AED)</option>
+                                        <option value="AUD">Australian Dollar (AUD)</option>
+                                        <option value="CAD">Canadian Dollar (CAD)</option>
+                                        <option value="SGD">Singapore Dollar (SGD)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">Amount</label>
+                                <div class="input-group">
+                                    <span class="input-group-text" id="fromCurrencySymbol">₹</span>
+                                    <input type="number" class="form-control" id="fromAmount" value="1000" min="1" required>
+                                </div>
+                            </div>
+                            
+                            <div class="swap-icon-container">
+                                <div class="swap-icon" id="swapButton">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">To</label>
+                                <div class="input-group">
+                                    <select class="form-select" id="toCurrency">
+                                        <option value="INR">Indian Rupee (INR)</option>
+                                        <option value="USD" selected>US Dollar (USD)</option>
+                                        <option value="EUR">Euro (EUR)</option>
+                                        <option value="GBP">British Pound (GBP)</option>
+                                        <option value="AED">UAE Dirham (AED)</option>
+                                        <option value="AUD">Australian Dollar (AUD)</option>
+                                        <option value="CAD">Canadian Dollar (CAD)</option>
+                                        <option value="SGD">Singapore Dollar (SGD)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">Converted Amount</label>
+                                <div class="input-group">
+                                    <span class="input-group-text" id="toCurrencySymbol">$</span>
+                                    <input type="text" class="form-control" id="toAmount" readonly>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn btn-primary">Calculate</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Currencies -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Popular Currencies</h2>
+                <p>Currencies we exchange at our locations</p>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="currency-card">
+                        <div class="currency-header">
+                            <div class="currency-flag">
+                                <img src="images/us.jpg" alt="US Dollar">
+                            </div>
+                            <div class="currency-name">
+                                <h3>US Dollar</h3>
+                                <p>USD</p>
+                            </div>
+                        </div>
+                        <div class="currency-rates">
+                            <div class="rate-row">
+                                <span class="rate-label">We Buy:</span>
+                                <span class="buying-rate">₹73.50</span>
+                            </div>
+                            <div class="rate-row">
+                                <span class="rate-label">We Sell:</span>
+                                <span class="selling-rate">₹74.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="currency-card">
+                        <div class="currency-header">
+                            <div class="currency-flag">
+                                <img src="images/euro.jpg" alt="Euro">
+                            </div>
+                            <div class="currency-name">
+                                <h3>Euro</h3>
+                                <p>EUR</p>
+                            </div>
+                        </div>
+                        <div class="currency-rates">
+                            <div class="rate-row">
+                                <span class="rate-label">We Buy:</span>
+                                <span class="buying-rate">₹85.20</span>
+                            </div>
+                            <div class="rate-row">
+                                <span class="rate-label">We Sell:</span>
+                                <span class="selling-rate">₹86.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="currency-card">
+                        <div class="currency-header">
+                            <div class="currency-flag">
+                                <img src="images/uk.jpg" alt="British Pound">
+                            </div>
+                            <div class="currency-name">
+                                <h3>British Pound</h3>
+                                <p>GBP</p>
+                            </div>
+                        </div>
+                        <div class="currency-rates">
+                            <div class="rate-row">
+                                <span class="rate-label">We Buy:</span>
+                                <span class="buying-rate">₹100.75</span>
+                            </div>
+                            <div class="rate-row">
+                                <span class="rate-label">We Sell:</span>
+                                <span class="selling-rate">₹102.25</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="currency-card">
+                        <div class="currency-header">
+                            <div class="currency-flag">
+                                <img src="images/uae-flag.jpg" alt="UAE Dirham">
+                            </div>
+                            <div class="currency-name">
+                                <h3>UAE Dirham</h3>
+                                <p>AED</p>
+                            </div>
+                        </div>
+                        <div class="currency-rates">
+                            <div class="rate-row">
+                                <span class="rate-label">We Buy:</span>
+                                <span class="buying-rate">₹19.80</span>
+                            </div>
+                            <div class="rate-row">
+                                <span class="rate-label">We Sell:</span>
+                                <span class="selling-rate">₹20.30</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="currency-card">
+                        <div class="currency-header">
+                            <div class="currency-flag">
+                                <img src="images/aus.jpg" alt="Australian Dollar">
+                            </div>
+                            <div class="currency-name">
+                                <h3>Australian Dollar</h3>
+                                <p>AUD</p>
+                            </div>
+                        </div>
+                        <div class="currency-rates">
+                            <div class="rate-row">
+                                <span class="rate-label">We Buy:</span>
+                                <span class="buying-rate">₹54.25</span>
+                            </div>
+                            <div class="rate-row">
+                                <span class="rate-label">We Sell:</span>
+                                <span class="selling-rate">₹55.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="currency-card">
+                        <div class="currency-header">
+                            <div class="currency-flag">
+                                <img src="images/products-1619_Canadian-Flag.jpg" alt="Canadian Dollar">
+                            </div>
+                            <div class="currency-name">
+                                <h3>Canadian Dollar</h3>
+                                <p>CAD</p>
+                            </div>
+                        </div>
+                        <div class="currency-rates">
+                            <div class="rate-row">
+                                <span class="rate-label">We Buy:</span>
+                                <span class="buying-rate">₹58.70</span>
+                            </div>
+                            <div class="rate-row">
+                                <span class="rate-label">We Sell:</span>
+                                <span class="selling-rate">₹59.80</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4" data-aos="fade-up">
+                <a href="#current-rates" class="btn btn-outline-primary">View All Rates</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>How Currency Exchange Works</h2>
+                <p>Simple 3-Step Process</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="process-card">
+                        <div class="process-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span class="process-number">1</span>
+                        </div>
+                        <h4>Check Current Rates</h4>
+                        <p>Visit our branch or check online for the latest exchange rates for your desired currency.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="process-card">
+                        <div class="process-icon">
+                            <i class="fas fa-id-card"></i>
+                            <span class="process-number">2</span>
+                        </div>
+                        <h4>Provide ID & Details</h4>
+                        <p>Present your valid identification and specify the amount you wish to exchange.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="process-card">
+                        <div class="process-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span class="process-number">3</span>
+                        </div>
+                        <h4>Complete Exchange</h4>
+                        <p>Receive your exchanged currency along with a receipt for your transaction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Current Rates Table -->
+    <section id="current-rates" class="section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Current Exchange Rates</h2>
+                <p>Rates updated as of <span id="rateUpdateTime">July 20, 2023 10:00 AM</span></p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-10 mx-auto" data-aos="fade-up">
+                    <div class="table-responsive">
+                        <table class="table table-striped rate-table">
+                            <thead>
+                                <tr>
+                                    <th>Currency</th>
+                                    <th>Code</th>
+                                    <th>We Buy (₹)</th>
+                                    <th>We Sell (₹)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>US Dollar</td>
+                                    <td>USD</td>
+                                    <td class="buying-rate">73.50</td>
+                                    <td class="selling-rate">74.50</td>
+                                </tr>
+                                <tr>
+                                    <td>Euro</td>
+                                    <td>EUR</td>
+                                    <td class="buying-rate">85.20</td>
+                                    <td class="selling-rate">86.50</td>
+                                </tr>
+                                <tr>
+                                    <td>British Pound</td>
+                                    <td>GBP</td>
+                                    <td class="buying-rate">100.75</td>
+                                    <td class="selling-rate">102.25</td>
+                                </tr>
+                                <tr>
+                                    <td>UAE Dirham</td>
+                                    <td>AED</td>
+                                    <td class="buying-rate">19.80</td>
+                                    <td class="selling-rate">20.30</td>
+                                </tr>
+                                
+                                       <tr>
+                                    <td>Euro</td>
+                                    <td>EUR</td>
+                                    <td class="buying-rate">85.20</td>
+                                    <td class="selling-rate">86.50</td>
+                                </tr>
+                                <tr>
+                                    <td>British Pound</td>
+                                    <td>GBP</td>
+                                    <td class="buying-rate">100.75</td>
+                                    <td class="selling-rate">102.25</td>
+                                </tr>
+                                <tr>
+                                    <td>UAE Dirham</td>
+                                    <td>AED</td>
+                                    <td class="buying-rate">19.80</td>
+                                    <td class="selling-rate">20.30</td>
+                                </tr>
+                                <tr>
+                                    <td>Australian Dollar</td>
+                                    <td>AUD</td>
+                                    <td class="buying-rate">54.25</td>
+                                    <td class="selling-rate">55.50</td>
+                                </tr>
+                                <tr>
+                                    <td>Canadian Dollar</td>
+                                    <td>CAD</td>
+                                    <td class="buying-rate">58.70</td>
+                                    <td class="selling-rate">59.80</td>
+                                </tr>
+                                <tr>
+                                    <td>Singapore Dollar</td>
+                                    <td>SGD</td>
+                                    <td class="buying-rate">53.85</td>
+                                    <td class="selling-rate">54.75</td>
+                                </tr>
+                                <tr>
+                                    <td>Japanese Yen</td>
+                                    <td>JPY</td>
+                                    <td class="buying-rate">0.65</td>
+                                    <td class="selling-rate">0.68</td>
+                                </tr>
+                                <tr>
+                                    <td>Swiss Franc</td>
+                                    <td>CHF</td>
+                                    <td class="buying-rate">79.40</td>
+                                    <td class="selling-rate">80.75</td>
+                                </tr>
+                                <tr>
+                                    <td>Saudi Riyal</td>
+                                    <td>SAR</td>
+                                    <td class="buying-rate">19.50</td>
+                                    <td class="selling-rate">19.95</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <p><small>* Rates are subject to change without notice. Please contact us for the most current rates.</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about our currency exchange services</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto" data-aos="fade-up">
+                    <div class="accordion" id="currencyFAQ">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    What identification do I need to exchange currency?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#currencyFAQ">
+                                <div class="accordion-body">
+                                    You'll need a valid government-issued photo ID such as a passport, driver's license, or Aadhaar card. For exchanges above ₹50,000, you may also need to provide your PAN card details as per regulatory requirements.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Is there a limit to how much currency I can exchange?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#currencyFAQ">
+                                <div class="accordion-body">
+                                    Yes, there are regulatory limits set by the Reserve Bank of India. For foreign travel, you can exchange up to USD 3,000 or its equivalent per visit. For business travel, the limit is USD 25,000 per trip. Higher amounts require additional documentation and may need to be processed through banking channels.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    How are your exchange rates determined?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#currencyFAQ">
+                                <div class="accordion-body">
+                                    Our exchange rates are based on interbank rates with a small margin to cover operational costs. We update our rates multiple times daily to ensure we offer competitive prices. For larger amounts, we may be able to offer more favorable rates.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    Do you charge any fees for currency exchange?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#currencyFAQ">
+                                <div class="accordion-body">
+                                    We don't charge separate transaction fees for currency exchange. Our revenue comes from the difference between buying and selling rates (the spread). This transparent approach means you know exactly how much you'll receive without any hidden charges.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    Which currencies do you exchange?
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#currencyFAQ">
+                                <div class="accordion-body">
+                                    We exchange all major world currencies including USD, EUR, GBP, AED, AUD, CAD, SGD, JPY, CHF, and many more. For less common currencies, we recommend calling ahead to check availability as we may need to arrange for specific currencies with advance notice.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center" data-aos="zoom-in">
+                    <div class="cta-content">
+                        <h2>Ready to Exchange Currency?</h2>
+                        <p>Visit our nearest location today for the best rates and professional service!</p>
+                        <div class="cta-buttons mt-4">
+                            <a href="index.html#locations" class="btn btn-primary btn-lg">Find Nearest Location</a>
+                            <a href="#calculator" class="btn btn-outline-light btn-lg ms-2">Use Currency Calculator</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4>Cash Checking Services</h4>
+                    <p>Your trusted partner for quick and secure financial services since 1995.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="check-cashing.html">Check Cashing</a></li>
+                        <li><a href="money-transfer.html">Money Transfers</a></li>
+                        <li><a href="bill-payment.html">Bill Payments</a></li>
+                        <li><a href="currency-exchange.html">Currency Exchange</a></li>
+                        <li><a href="#">Payday Loans</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#locations">Locations</a></li>
+                        <li><a href="index.html#careers">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Financial Street, New Delhi, 110001</li>
+                        <li><i class="fas fa-phone"></i> +91 1234-567-890</li>
+                        <li><i class="fas fa-envelope"></i> info@cashcheckingservices.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 8:00 AM - 8:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="copyright">© 2023 Cash Checking Services. All rights reserved.</p>
+                </div>
+                <div class="col-md-6">
+                    <ul class="footer-bottom-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize AOS animations
+        AOS.init({
+            duration: 800,
+            easing: 'ease',
+            once: true,
+            mirror: false
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - navbarHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const navbarToggler = document.querySelector('.navbar-toggler');
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarToggler.click();
+                    }
+                }
+            });
+        });
+        
+        // Currency Exchange Calculator
+        const calculatorForm = document.getElementById('currencyCalculator');
+        const fromCurrencySelect = document.getElementById('fromCurrency');
+        const toCurrencySelect = document.getElementById('toCurrency');
+        const fromAmountInput = document.getElementById('fromAmount');
+        const toAmountInput = document.getElementById('toAmount');
+        const fromCurrencySymbol = document.getElementById('fromCurrencySymbol');
+        const toCurrencySymbol = document.getElementById('toCurrencySymbol');
+        const rateDisplay = document.getElementById('exchangeRateValue');
+        const swapButton = document.getElementById('swapButton');
+        
+        // Exchange rates (relative to INR for simplicity)
+        // In a real application, these would be fetched from an API
+        const exchangeRates = {
+            'INR': 1.00,    // Base currency
+            'USD': 0.0134,  // 1 INR = 0.0134 USD (or 1 USD = 74.50 INR)
+            'EUR': 0.0116,  // 1 INR = 0.0116 EUR (or 1 EUR = 86.50 INR)
+            'GBP': 0.0098,  // 1 INR = 0.0098 GBP (or 1 GBP = 102.25 INR)
+            'AED': 0.0493,  // 1 INR = 0.0493 AED (or 1 AED = 20.30 INR)
+            'AUD': 0.0180,  // 1 INR = 0.0180 AUD (or 1 AUD = 55.50 INR)
+            'CAD': 0.0167,  // 1 INR = 0.0167 CAD (or 1 CAD = 59.80 INR)
+            'SGD': 0.0183   // 1 INR = 0.0183 SGD (or 1 SGD = 54.75 INR)
+        };
+        
+        // Buy rates (slightly lower than mid-market rates)
+        const buyRates = {
+            'INR': 1.00,
+            'USD': 0.0136,  // 1 INR = 0.0136 USD (or 1 USD = 73.50 INR)
+            'EUR': 0.0117,  // 1 INR = 0.0117 EUR (or 1 EUR = 85.20 INR)
+            'GBP': 0.0099,  // 1 INR = 0.0099 GBP (or 1 GBP = 100.75 INR)
+            'AED': 0.0505,  // 1 INR = 0.0505 AED (or 1 AED = 19.80 INR)
+            'AUD': 0.0184,  // 1 INR = 0.0184 AUD (or 1 AUD = 54.25 INR)
+            'CAD': 0.0170,  // 1 INR = 0.0170 CAD (or 1 CAD = 58.70 INR)
+            'SGD': 0.0186   // 1 INR = 0.0186 SGD (or 1 SGD = 53.85 INR)
+        };
+        
+        // Currency symbols
+        const currencySymbols = {
+            'INR': '₹',
+            'USD': '$',
+            'EUR': '€',
+            'GBP': '£',
+            'AED': 'د.إ',
+            'AUD': 'A$',
+            'CAD': 'C$',
+            'SGD': 'S$'
+        };
+        
+        // Update currency symbols when currency is changed
+        fromCurrencySelect.addEventListener('change', function() {
+            fromCurrencySymbol.textContent = currencySymbols[this.value];
+            updateExchangeRateDisplay();
+            calculateExchange();
+        });
+        
+        toCurrencySelect.addEventListener('change', function() {
+            toCurrencySymbol.textContent = currencySymbols[this.value];
+            updateExchangeRateDisplay();
+            calculateExchange();
+        });
+        
+        // Update amount when input changes
+        fromAmountInput.addEventListener('input', calculateExchange);
+        
+        // Swap currencies
+        swapButton.addEventListener('click', function() {
+            const tempCurrency = fromCurrencySelect.value;
+            fromCurrencySelect.value = toCurrencySelect.value;
+            toCurrencySelect.value = tempCurrency;
+            
+            fromCurrencySymbol.textContent = currencySymbols[fromCurrencySelect.value];
+            toCurrencySymbol.textContent = currencySymbols[toCurrencySelect.value];
+            
+            updateExchangeRateDisplay();
+            calculateExchange();
+        });
+        
+        // Form submission
+        if (calculatorForm) {
+            calculatorForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                calculateExchange();
+            });
+        }
+        
+        // Update the exchange rate display
+        function updateExchangeRateDisplay() {
+            const fromCurrency = fromCurrencySelect.value;
+            const toCurrency = toCurrencySelect.value;
+            
+            // Calculate the exchange rate between the selected currencies
+            let rate;
+            if (fromCurrency === 'INR') {
+                // Direct conversion from INR
+                rate = exchangeRates[toCurrency];
+                rateDisplay.textContent = `1 INR = ${rate.toFixed(4)} ${toCurrency}`;
+            } else if (toCurrency === 'INR') {
+                // Direct conversion to INR
+                rate = 1 / exchangeRates[fromCurrency];
+                rateDisplay.textContent = `1 ${fromCurrency} = ${rate.toFixed(2)} INR`;
+            } else {
+                // Cross currency rate
+                rate = exchangeRates[toCurrency] / exchangeRates[fromCurrency];
+                rateDisplay.textContent = `1 ${fromCurrency} = ${rate.toFixed(4)} ${toCurrency}`;
+            }
+        }
+        
+        // Calculate the exchange amount
+        function calculateExchange() {
+            const fromCurrency = fromCurrencySelect.value;
+            const toCurrency = toCurrencySelect.value;
+            const amount = parseFloat(fromAmountInput.value);
+            
+            if (!isNaN(amount)) {
+                let result;
+                
+                // First convert to INR (if needed)
+                let amountInInr;
+                if (fromCurrency === 'INR') {
+                    amountInInr = amount;
+                } else {
+                    amountInInr = amount / exchangeRates[fromCurrency];
+                }
+                
+                // Then convert from INR to target currency
+                if (toCurrency === 'INR') {
+                    result = amountInInr;
+                } else {
+                    result = amountInInr * exchangeRates[toCurrency];
+                }
+                
+                // Apply a small markup (spread) for selling currency
+                if (fromCurrency === 'INR') {
+                    // Selling foreign currency to customer
+                    result = result * 0.98; // 2% spread
+                } else if (toCurrency === 'INR') {
+                    // Buying foreign currency from customer
+                    result = result * 1.02; // 2% spread
+                }
+                
+                toAmountInput.value = result.toFixed(2);
+            } else {
+                toAmountInput.value = '';
+            }
+        }
+        
+        // Initialize display
+        updateExchangeRateDisplay();
+        calculateExchange();
+        
+        // Update the rate update time with current time
+        const updateTimeElement = document.getElementById('rateUpdateTime');
+        if (updateTimeElement) {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit', 
+                minute: '2-digit'
+            };
+            updateTimeElement.textContent = now.toLocaleDateString('en-US', options);
+        }
+        
+        // Highlight active links based on current page
+        const currentPage = window.location.pathname.split('/').pop();
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentPage || href.includes(currentPage)) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+
+</body></html>

@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Cash Checking Services</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Main Colors - 500 Rps note theme */
+        :root {
+            --primary-color: #2e6f2e;
+            --secondary-color: #4d8c4a;
+            --accent-color: #d4af37;
+            --light-color: #e9f5e9;
+            --dark-color: #1a3d1a;
+            --text-color: #333;
+            --bg-light: #f8f9fa;
+            --bg-dark: #343a40;
+        }
+        
+        /* Global Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: var(--dark-color);
+            font-weight: 600;
+            padding: 10px 25px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c69c22;
+            border-color: #c69c22;
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-scrolled {
+            padding: 8px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Page Header Styles */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 120px 0 50px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/pattern.png');
+            opacity: 0.1;
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .breadcrumb {
+            background: transparent;
+            margin-top: 20px;
+        }
+        
+        .breadcrumb-item a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item a:hover {
+            color: white;
+        }
+        
+        .breadcrumb-item.active {
+            color: white;
+        }
+        
+        /* Contact Form */
+        .contact-form-wrapper {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+        
+        .contact-form .form-control, .contact-form .form-select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-form .form-control:focus, .contact-form .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(46, 111, 46, 0.25);
+        }
+        
+        .contact-form textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+        
+        /* Contact Info */
+        .contact-info-wrapper {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            height: 100%;
+        }
+        
+        .contact-info-title {
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: white;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .contact-info-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        
+        .contact-info-list li {
+            display: flex;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+        
+        .contact-info-icon {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .contact-info-text {
+            flex-grow: 1;
+        }
+        
+        .contact-info-text h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .contact-info-text p {
+            margin-bottom: 0;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        /* Social Media Links */
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+        
+        /* Map Section */
+        .map-container {
+            height: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 5px solid white;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Branch Locations */
+        .branch-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .branch-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .branch-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .branch-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--light-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .branch-icon i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .branch-name h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0;
+        }
+        
+        .branch-info {
+            margin-bottom: 20px;
+        }
+        
+        .branch-info p {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .branch-info i {
+            color: var(--primary-color);
+            margin-right: 10px;
+            margin-top: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .branch-hours {
+            background-color: var(--light-color);
+            border-radius: 6px;
+            padding: 10px 15px;
+        }
+        
+        .branch-hours h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .branch-hours p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .branch-hours p span {
+            font-weight: 600;
+            display: inline-block;
+            width: 120px;
+        }
+        
+        /* FAQ Section */
+        .accordion-item {
+            margin-bottom: 15px;
+            border: none;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .accordion-button {
+            font-weight: 600;
+            padding: 15px 20px;
+            color: var(--primary-color);
+            background-color: white;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            color: var(--primary-color);
+            background-color: var(--light-color);
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 20px;
+        }
+        
+        .footer h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer h5 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .footer-contact {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-contact li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        .footer hr {
+            border-color: rgba(255, 255, 255, 0.1);
+            margin: 30px 0;
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0;
+        }
+        
+        .footer-bottom-links {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .footer-bottom-links li {
+            margin-left: 20px;
+        }
+        
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-bottom-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Success Alert */
+        .alert-success {
+            background-color: var(--light-color);
+            border-color: var(--primary-color);
+            color: var(--dark-color);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 991px) {
+            .section {
+                padding: 80px 0;
+            }
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            .contact-info-wrapper {
+                margin-top: 30px;
+            }
+            .footer-bottom-links {
+                justify-content: flex-start;
+                margin-top: 15px;
+            }
+            .footer-bottom-links li {
+                margin-left: 0;
+                margin-right: 20px;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .section {
+                padding: 60px 0;
+            }
+            .page-header {
+                padding: 100px 0 40px;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            .contact-form-wrapper, .contact-info-wrapper {
+                padding: 25px;
+            }
+            .map-container {
+                height: 350px;
+            }
+        }
+        
+        @media (max-width: 450px) {
+            .section {
+                padding: 40px 0;
+            }
+            .page-header {
+                padding: 80px 0 30px;
+            }
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            .breadcrumb {
+                font-size: 0.9rem;
+            }
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+            .section-header p {
+                font-size: 1rem;
+            }
+            .contact-form-wrapper, .contact-info-wrapper {
+                padding: 20px 15px;
+            }
+            .contact-form .form-control, .contact-form .form-select {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+            .contact-info-title {
+                font-size: 1.5rem;
+            }
+            .contact-info-icon {
+                width: 35px;
+                height: 35px;
+            }
+            .contact-info-text h4 {
+                font-size: 1.1rem;
+            }
+            .branch-card {
+                padding: 20px 15px;
+            }
+            .branch-icon {
+                width: 40px;
+                height: 40px;
+            }
+            .branch-icon i {
+                font-size: 1.2rem;
+            }
+            .branch-name h3 {
+                font-size: 1.2rem;
+            }
+            .branch-hours h5 {
+                font-size: 1rem;
+            }
+            .branch-hours p span {
+                width: 100px;
+            }
+            .map-container {
+                height: 300px;
+            }
+        }   /* Footer */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 20px;
+        }
+        
+        .footer h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer h5 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .social-icons {
+            margin-top: 25px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .footer-contact {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-contact li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        .footer hr {
+            border-color: rgba(255, 255, 255, 0.1);
+            margin: 30px 0;
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0;
+        }
+        
+        .footer-bottom-links {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .footer-bottom-links li {
+            margin-left: 20px;
+        }
+        
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-bottom-links a:hover {
+            color: var(--accent-color);
+        }
+ html,body{
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+ <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="Cash Checking Services Logo" height="40">
+                Cash Checking Services
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="currency.html">Rates</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html#locations">Locations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <h1>Contact Us</h1>
+                    <p>We're here to help with any questions you may have</p>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Contact</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Info Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Get In Touch</h2>
+                <p>We'd love to hear from you</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-7 mb-4 mb-lg-0" data-aos="fade-up">
+                    <div class="contact-form-wrapper">
+                        <form id="contactForm" class="contact-form">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">Your Name</label>
+                                        <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="Enter your phone number">
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject</label>
+                                <select class="form-select" id="subject" required>
+                                    <option value="" selected disabled>Select a subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="service">Service Information</option>
+                                    <option value="rates">Rates & Fees</option>
+                                    <option value="feedback">Feedback</option>
+                                    <option value="complaint">Complaint</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="5" placeholder="Enter your message here" required></textarea>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                                <label class="form-check-label" for="agreeTerms">I agree to the terms and privacy policy</label>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary">Submit Message</button>
+                            </div>
+                            
+                            <div id="formStatus" class="mt-4"></div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-5" data-aos="fade-up">
+                    <div class="contact-info-wrapper">
+                        <h3 class="contact-info-title">Contact Information</h3>
+                        <ul class="contact-info-list">
+                            <li>
+                                <div class="contact-info-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="contact-info-text">
+                                    <h4>Head Office</h4>
+                                    <p>123 Financial Street, Connaught Place, New Delhi, 110001, India</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="contact-info-icon">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div class="contact-info-text">
+                                    <h4>Phone Numbers</h4>
+                                    <p>Customer Service: +91 1234-567-890<br>
+                                    Support Hotline: +91 9876-543-210</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="contact-info-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-info-text">
+                                    <h4>Email Addresses</h4>
+                                    <p>General Inquiries: info@cashcheckingservices.com<br>
+                                    Customer Support: support@cashcheckingservices.com</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="contact-info-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="contact-info-text">
+                                    <h4>Business Hours</h4>
+                                    <p>Monday to Saturday: 8:00 AM - 8:00 PM<br>
+                                    Sunday: 10:00 AM - 4:00 PM</p>
+                                </div>
+                            </li>
+                        </ul>
+                        
+                        <h4 class="mt-4 mb-3" style="color: white;">Connect With Us</h4>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Find Our Locations</h2>
+                <p>We have branches across major cities in India</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-12" data-aos="fade-up">
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.5978508863346!2d77.20661931504702!3d28.63032438241907!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd37b5a485e1%3A0xaebe8c493525b894!2sConnaught%20Place%2C%20New%20Delhi%2C%20Delhi%20110001!5e0!3m2!1sen!2sin!4v1626754311402!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Branch Locations -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Major Branch Locations</h2>
+                <p>Visit your nearest branch for in-person assistance</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="branch-card">
+                        <div class="branch-header">
+                            <div class="branch-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="branch-name">
+                                <h3>New Delhi (Head Office)</h3>
+                            </div>
+                        </div>
+                        <div class="branch-info">
+                            <p><i class="fas fa-map-pin"></i> 123 Financial Street, Connaught Place, New Delhi, 110001</p>
+                            <p><i class="fas fa-phone-alt"></i> +91 1234-567-890</p>
+                            <p><i class="fas fa-envelope"></i> delhi@cashcheckingservices.com</p>
+                        </div>
+                        <div class="branch-hours">
+                            <h5><i class="far fa-clock"></i> Working Hours</h5>
+                            <p><span>Monday - Friday:</span> 8:00 AM - 8:00 PM</p>
+                            <p><span>Saturday:</span> 9:00 AM - 6:00 PM</p>
+                            <p><span>Sunday:</span> 10:00 AM - 4:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="branch-card">
+                        <div class="branch-header">
+                            <div class="branch-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="branch-name">
+                                <h3>Mumbai Branch</h3>
+                            </div>
+                        </div>
+                        <div class="branch-info">
+                            <p><i class="fas fa-map-pin"></i> 456 Finance Avenue, Andheri East, Mumbai, 400069</p>
+                            <p><i class="fas fa-phone-alt"></i> +91 2234-567-890</p>
+                            <p><i class="fas fa-envelope"></i> mumbai@cashcheckingservices.com</p>
+                        </div>
+                        <div class="branch-hours">
+                            <h5><i class="far fa-clock"></i> Working Hours</h5>
+                            <p><span>Monday - Friday:</span> 8:00 AM - 8:00 PM</p>
+                            <p><span>Saturday:</span> 9:00 AM - 6:00 PM</p>
+                            <p><span>Sunday:</span> 10:00 AM - 4:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="branch-card">
+                        <div class="branch-header">
+                            <div class="branch-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="branch-name">
+                                <h3>Bangalore Branch</h3>
+                            </div>
+                        </div>
+                        <div class="branch-info">
+                            <p><i class="fas fa-map-pin"></i> 789 Tech Park Road, Whitefield, Bangalore, 560066</p>
+                            <p><i class="fas fa-phone-alt"></i> +91 3234-567-890</p>
+                            <p><i class="fas fa-envelope"></i> bangalore@cashcheckingservices.com</p>
+                        </div>
+                        <div class="branch-hours">
+                            <h5><i class="far fa-clock"></i> Working Hours</h5>
+                            <p><span>Monday - Friday:</span> 8:00 AM - 8:00 PM</p>
+                            <p><span>Saturday:</span> 9:00 AM - 6:00 PM</p>
+                            <p><span>Sunday:</span> Closed</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="branch-card">
+                        <div class="branch-header">
+                            <div class="branch-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="branch-name">
+                                <h3>Chennai Branch</h3>
+                            </div>
+                        </div>
+                        <div class="branch-info">
+                            <p><i class="fas fa-map-pin"></i> 321 Marina Road, Adyar, Chennai, 600020</p>
+                            <p><i class="fas fa-phone-alt"></i> +91 4234-567-890</p>
+                            <p><i class="fas fa-envelope"></i> chennai@cashcheckingservices.com</p>
+                        </div>
+                        <div class="branch-hours">
+                            <h5><i class="far fa-clock"></i> Working Hours</h5>
+                            <p><span>Monday - Friday:</span> 8:00 AM - 8:00 PM</p>
+                            <p><span>Saturday:</span> 9:00 AM - 6:00 PM</p>
+                            <p><span>Sunday:</span> 10:00 AM - 2:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="branch-card">
+                        <div class="branch-header">
+                            <div class="branch-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="branch-name">
+                                <h3>Kolkata Branch</h3>
+                            </div>
+                        </div>
+                        <div class="branch-info">
+                            <p><i class="fas fa-map-pin"></i> 654 Park Street, Kolkata, 700016</p>
+                            <p><i class="fas fa-phone-alt"></i> +91 5234-567-890</p>
+                            <p><i class="fas fa-envelope"></i> kolkata@cashcheckingservices.com</p>
+                        </div>
+                        <div class="branch-hours">
+                            <h5><i class="far fa-clock"></i> Working Hours</h5>
+                            <p><span>Monday - Friday:</span> 8:00 AM - 8:00 PM</p>
+                            <p><span>Saturday:</span> 9:00 AM - 6:00 PM</p>
+                            <p><span>Sunday:</span> Closed</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="branch-card">
+                        <div class="branch-header">
+                            <div class="branch-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="branch-name">
+                                <h3>Hyderabad Branch</h3>
+                            </div>
+                        </div>
+                        <div class="branch-info">
+                            <p><i class="fas fa-map-pin"></i> 987 Hitech City, Madhapur, Hyderabad, 500081</p>
+                            <p><i class="fas fa-phone-alt"></i> +91 6234-567-890</p>
+                            <p><i class="fas fa-envelope"></i> hyderabad@cashcheckingservices.com</p>
+                        </div>
+                        <div class="branch-hours">
+                            <h5><i class="far fa-clock"></i> Working Hours</h5>
+                            <p><span>Monday - Friday:</span> 8:00 AM - 8:00 PM</p>
+                            <p><span>Saturday:</span> 9:00 AM - 6:00 PM</p>
+                            <p><span>Sunday:</span> 10:00 AM - 3:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4" data-aos="fade-up">
+                <p>Can't find your city? We have more than 50 locations across India.</p>
+                <a href="contact.html#location" class="btn btn-outline-primary">View All Locations</a>
+            </div>
+        </div>
+    </section>
+  <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4>Cash Checking Services</h4>
+                    <p>Your trusted partner for quick and secure financial services since 1995.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="check-cashing.html">Check Cashing</a></li>
+                        <li><a href="#">Money Transfers</a></li>
+                        <li><a href="#">Bill Payments</a></li>
+                        <li><a href="#">Currency Exchange</a></li>
+                        <li><a href="#">Payday Loans</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#locations">Locations</a></li>
+                        <li><a href="index.html#careers">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Financial Street, New Delhi, 110001</li>
+                        <li><i class="fas fa-phone"></i> +91 1234-567-890</li>
+                        <li><i class="fas fa-envelope"></i> info@cashcheckingservices.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 8:00 AM - 8:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="copyright">© 2023 Cash Checking Services. All rights reserved.</p>
+                </div>
+                <div class="col-md-6">
+                    <ul class="footer-bottom-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+ <!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize AOS animations
+        AOS.init({
+            duration: 800,
+            easing: 'ease',
+            once: true,
+            mirror: false
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - navbarHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const navbarToggler = document.querySelector('.navbar-toggler');
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarToggler.click();
+                    }
+                }
+            });
+        });
+        
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+        
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                // Simple validation
+                if (!name || !email || !subject || !message) {
+                    formStatus.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            Please fill in all required fields.
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    formStatus.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            Please enter a valid email address.
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Show loading state
+                formStatus.innerHTML = `
+                    <div class="alert alert-info">
+                        <i class="fas fa-spinner fa-spin me-2"></i>
+                        Sending your message...
+                    </div>
+                `;
+                
+                // In a real application, you would send this data to a server
+                // This is a simulation for demonstration purposes
+                setTimeout(() => {
+                    // Clear the form
+                    contactForm.reset();
+                    
+                    // Show success message
+                    formStatus.innerHTML = `
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <strong>Thank you for contacting us!</strong> Your message has been sent successfully. We'll respond to you shortly.
+                        </div>
+                    `;
+                    
+                    // Clear the success message after 5 seconds
+                    setTimeout(() => {
+                        formStatus.innerHTML = '';
+                    }, 5000);
+                }, 1500);
+            });
+        }
+        
+        // Branch location hover effects
+        const branchCards = document.querySelectorAll('.branch-card');
+        
+        branchCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const icon = card.querySelector('.branch-icon');
+                if (icon) {
+                    icon.style.backgroundColor = '#2e6f2e';
+                    icon.querySelector('i').style.color = 'white';
+                }
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                const icon = card.querySelector('.branch-icon');
+                if (icon) {
+                    icon.style.backgroundColor = '#e9f5e9';
+                    icon.querySelector('i').style.color = '#2e6f2e';
+                }
+            });
+        });
+        
+        // Initialize map (if any custom map functionality is needed)
+        const mapContainer = document.querySelector('.map-container');
+        if (mapContainer) {
+            // You can add custom map functionality here if needed
+            // For example, adding markers, custom controls, etc.
+        }
+        
+        // Highlight active links based on current page
+        const currentPage = window.location.pathname.split('/').pop();
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentPage || href.includes(currentPage)) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+</body></html>

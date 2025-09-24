@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cash Checking Services</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<style>
+    :root {
+    /* 500 Rps note colors - olive green theme */
+    --primary-color: #2e6f2e;
+    --secondary-color: #4d8c4a;
+    --accent-color: #d4af37;
+    --light-color: #e9f5e9;
+    --dark-color: #1a3d1a;
+    --text-color: #333;
+    --bg-light: #f8f9fa;
+    --bg-dark: #343a40;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* Navbar Styles */
+.navbar {
+    background-color: var(--primary-color);
+    padding: 15px 0;
+    transition: all 0.3s ease;
+}
+
+.navbar-scrolled {
+    padding: 8px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: white;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 500;
+    margin: 0 10px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: white !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    bottom: 0;
+    left: 0;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('images/five.jpg');
+    opacity: 0.1;
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero-section p {
+    font-size: 1.25rem;
+    margin-bottom: 30px;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--dark-color);
+    font-weight: 600;
+    padding: 10px 25px;
+}
+
+.btn-primary:hover {
+    background-color: #c69c22;
+    border-color: #c69c22;
+}
+
+.btn-outline-light {
+    color: white;
+    border-color: white;
+    font-weight: 600;
+    padding: 10px 25px;
+}
+
+.btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Section Styling */
+.section {
+    padding: 100px 0;
+}
+
+.section-header {
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.section-header p {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+/* Services Cards */
+.service-card {
+    background-color: white;
+    padding: 30px 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    background-color: var(--light-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+}
+
+.service-icon i {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+/* Rates Tables */
+.rates-table {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+.rates-table h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.table th {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Responsive media queries */
+@media (max-width: 991px) {
+    .hero-section h1 {
+        font-size: 2.8rem;
+    }
+    .section {
+        padding: 80px 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero-section h1 {
+        font-size: 2.2rem;
+    }
+    .hero-section p {
+        font-size: 1.1rem;
+    }
+    .section {
+        padding: 60px 0;
+    }
+    .section-header h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 450px) {
+    .hero-section {
+        text-align: center;
+    }
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+    .hero-section p {
+        font-size: 1rem;
+    }
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .hero-buttons .btn {
+        width: 100%;
+        margin: 0 !important;
+    }
+    .section {
+        padding: 40px 0;
+    }
+    .section-header h2 {
+        font-size: 1.6rem;
+    }
+    .section-header p {
+        font-size: 1rem;
+    }
+    .service-card {
+        padding: 20px 15px;
+    }
+    .service-icon {
+        width: 60px;
+        height: 60px;
+    }
+    .service-icon i {
+        font-size: 1.5rem;
+    }
+    .service-card h3 {
+        font-size: 1.2rem;
+    }
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    .navbar-brand img {
+        height: 30px;
+    }
+    .rates-table {
+        padding: 15px;
+    }
+    .rates-table h3 {
+        font-size: 1.3rem;
+    }
+    .table {
+        font-size: 0.85rem;
+    }
+}
+   /* Footer */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 20px;
+        }
+        
+        .footer h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer h5 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .social-icons {
+            margin-top: 25px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .footer-contact {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-contact li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        .footer hr {
+            border-color: rgba(255, 255, 255, 0.1);
+            margin: 30px 0;
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0;
+        }
+        
+        .footer-bottom-links {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .footer-bottom-links li {
+            margin-left: 20px;
+        }
+        
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-bottom-links a:hover {
+            color: var(--accent-color);
+        }
+        html,body{
+            overflow-x: hidden;
+        }
+
+</style>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="images/logo.png" alt="Cash Checking Services Logo" height="40">
+                Cash Checking Services
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    
+                    <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="currency.html">Rates</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html#location">Locations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1000">
+                    <h1>Quick & Secure Cash Checking Services</h1>
+                    <p class="lead">Fast transactions, competitive rates, and trusted financial solutions for all your needs.</p>
+                    <div class="hero-buttons">
+                        <a href="#services" class="btn btn-primary btn-lg">Our Services</a>
+                        <a href="#locations" class="btn btn-outline-light btn-lg ms-2">Find Location</a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-duration="1000">
+                    <img src="images/two.jpg" alt="Cash Services" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Our Services</h2>
+                <p>We offer a wide range of financial services to meet your needs</p>
+            </div>
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-money-check-alt"></i>
+                        </div>
+                        <a href="cash.html" style="text-decoration: none; color: inherit;">
+                        <h3>Check Cashing</h3>
+                        <p>Cash your checks instantly with our competitive rates. Personal, government, and payroll checks accepted.</p>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                                       <a href="money.html" style="text-decoration: none; color: inherit;">
+                        <h3>Money Transfers</h3>
+                        <p>Send money locally or internationally to friends and family with our secure transfer services.</p>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <a href="tranfer.html" style="text-decoration: none; color: inherit;">
+                        <h3>Bill Payments</h3>
+                        <p>Pay your utility bills, phone bills, and other expenses conveniently at our locations.</p>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                          <a href="currency.html" style="text-decoration: none; color: inherit;">
+                        <h3>Currency Exchange</h3>
+                        <p>Exchange foreign currency at competitive rates with minimal processing time.</p>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                         <a href="mobile.html" style="text-decoration: none; color: inherit;">
+                        <h3>Mobile Recharge</h3>
+                        <p>Recharge your mobile phone quickly and easily at any of our service centers.</p>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                         <a href="pay.html" style="text-decoration: none; color: inherit;">
+                        <h3>Payday Loans</h3>
+                        <p>Get short-term loans to cover emergency expenses until your next payday.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rates Section -->
+    <section id="rates" class="section bg-light">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Our Competitive Rates</h2>
+                <p>Transparent fees with no hidden charges</p>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="rates-table">
+                        <h3>Check Cashing Rates</h3>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Check Type</th>
+                                    <th>Fee</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Payroll Checks</td>
+                                    <td>1.5% of check amount</td>
+                                </tr>
+                                <tr>
+                                    <td>Government Checks</td>
+                                    <td>1.0% of check amount</td>
+                                </tr>
+                                <tr>
+                                    <td>Tax Refund Checks</td>
+                                    <td>2.0% of check amount</td>
+                                </tr>
+                                <tr>
+                                    <td>Personal Checks</td>
+                                    <td>2.5% of check amount</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="rates-table">
+                        <h3>Money Transfer Rates</h3>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Transfer Amount</th>
+                                    <th>Fee</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Up to ₹10,000</td>
+                                    <td>₹200</td>
+                                </tr>
+                                <tr>
+                                    <td>₹10,001 - ₹50,000</td>
+                                    <td>₹350</td>
+                                </tr>
+                                <tr>
+                                    <td>₹50,001 - ₹100,000</td>
+                                    <td>₹500</td>
+                                </tr>
+                                <tr>
+                                    <td>Above ₹100,000</td>
+                                    <td>0.5% of amount</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- More sections follow the same pattern... -->
+      <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4>Cash Checking Services</h4>
+                    <p>Your trusted partner for quick and secure financial services since 1995.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="check-cashing.html">Check Cashing</a></li>
+                        <li><a href="#">Money Transfers</a></li>
+                        <li><a href="#">Bill Payments</a></li>
+                        <li><a href="#">Currency Exchange</a></li>
+                        <li><a href="#">Payday Loans</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#locations">Locations</a></li>
+                        <li><a href="index.html#careers">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Financial Street, New Delhi, 110001</li>
+                        <li><i class="fas fa-phone"></i> +91 1234-567-890</li>
+                        <li><i class="fas fa-envelope"></i> info@cashcheckingservices.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 8:00 AM - 8:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="copyright">© 2023 Cash Checking Services. All rights reserved.</p>
+                </div>
+                <div class="col-md-6">
+                    <ul class="footer-bottom-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script >
+        // Initialize AOS animations
+document.addEventListener('DOMContentLoaded', function() {
+    AOS.init({
+        duration: 800,
+        easing: 'ease',
+        once: true,
+        mirror: false
+    });
+    
+    // Navbar scroll effect
+    const navbar = document.querySelector('.navbar');
+    
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 50) {
+            navbar.classList.add('navbar-scrolled');
+        } else {
+            navbar.classList.remove('navbar-scrolled');
+        }
+    });
+    
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            
+            if (targetElement) {
+                const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                const targetPosition = targetElement.offsetTop - navbarHeight;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                const navbarToggler = document.querySelector('.navbar-toggler');
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                
+                if (navbarCollapse.classList.contains('show')) {
+                    navbarToggler.click();
+                }
+            }
+        });
+    });
+    
+    // Testimonial carousel (if you implement one)
+    const testimonialCarousel = new bootstrap.Carousel(document.getElementById('testimonialCarousel'), {
+        interval: 5000
+    });
+    
+    // Currency calculator (example functionality)
+    const calculatorForm = document.getElementById('calculatorForm');
+    if (calculatorForm) {
+        calculatorForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const amount = parseFloat(document.getElementById('amount').value);
+            const serviceType = document.getElementById('serviceType').value;
+            let fee = 0;
+            
+            if (serviceType === 'check-cashing') {
+                fee = amount * 0.015; // 1.5% fee
+            } else if (serviceType === 'money-transfer') {
+                if (amount <= 10000) {
+                    fee = 200;
+                } else if (amount <= 50000) {
+                    fee = 350;
+                } else if (amount <= 100000) {
+                    fee = 500;
+                } else {
+                    fee = amount * 0.005; // 0.5% fee
+                }
+            }
+            
+            document.getElementById('calculatorResult').innerHTML = `
+                <div class="alert alert-success">
+                    <h5>Fee Calculation Results</h5>
+                    <p>Transaction amount: ₹${amount.toFixed(2)}</p>
+                    <p>Service fee: ₹${fee.toFixed(2)}</p>
+                    <p>Total: ₹${(amount + fee).toFixed(2)}</p>
+                </div>
+            `;
+        });
+    }
+});
+
+    </script>
+</body>
+</html>

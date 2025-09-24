@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Cash Checking Services</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Main Colors - 500 Rps note theme */
+        :root {
+            --primary-color: #2e6f2e;
+            --secondary-color: #4d8c4a;
+            --accent-color: #d4af37;
+            --light-color: #e9f5e9;
+            --dark-color: #1a3d1a;
+            --text-color: #333;
+            --bg-light: #f8f9fa;
+            --bg-dark: #343a40;
+        }
+        
+        /* Global Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: var(--dark-color);
+            font-weight: 600;
+            padding: 10px 25px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c69c22;
+            border-color: #c69c22;
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-scrolled {
+            padding: 8px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Page Header Styles */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 120px 0 50px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/pattern.png');
+            opacity: 0.1;
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .breadcrumb {
+            background: transparent;
+            margin-top: 20px;
+        }
+        
+        .breadcrumb-item a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item a:hover {
+            color: white;
+        }
+        
+        .breadcrumb-item.active {
+            color: white;
+        }
+        
+        /* Service Category Cards */
+        .service-category {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            height: 100%;
+        }
+        
+        .service-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/pattern.png');
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .service-category-header {
+            padding: 25px;
+            text-align: center;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .service-icon i {
+            font-size: 2.2rem;
+        }
+        
+        .service-category-header h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .service-category-content {
+            padding: 25px;
+        }
+        
+        .service-category-content p {
+            margin-bottom: 20px;
+        }
+        
+        .service-feature-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 25px;
+        }
+        
+        .service-feature-list li {
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 12px;
+        }
+        
+        .service-feature-list li::before {
+            content: '\f058';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        /* Service Detail Section */
+        .service-detail {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .service-detail-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 25px;
+        }
+        
+        .service-detail-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-detail-header h3 i {
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .service-detail-content {
+            padding: 25px;
+        }
+        
+        .service-detail-content p {
+            margin-bottom: 20px;
+        }
+        
+        .service-detail-image {
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .service-detail-image img {
+            width: 100%;
+            height: auto;
+            transition: all 0.3s ease;
+        }
+        
+        .service-detail:hover .service-detail-image img {
+            transform: scale(1.05);
+        }
+        
+        /* Pricing Cards */
+        .pricing-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            height: 100%;
+            border-top: 5px solid var(--primary-color);
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pricing-header {
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .pricing-header h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .pricing-header p {
+            color: #666;
+            margin-bottom: 0;
+        }
+        
+        .pricing-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin: 20px 0;
+        }
+        
+        .pricing-amount span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #666;
+        }
+        
+        .pricing-features {
+            padding: 25px;
+        }
+        
+        .pricing-features ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 25px;
+        }
+        
+        .pricing-features li {
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 12px;
+        }
+        
+        .pricing-features li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        /* Process Steps */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 50px;
+        }
+        
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 45px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--light-color);
+            z-index: 1;
+        }
+        
+        .process-step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 20%;
+        }
+        
+        .step-number {
+            width: 90px;
+            height: 90px;
+            background-color: white;
+            border: 3px solid var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        
+        .step-number span {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .step-content h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .step-content p {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 0;
+        }
+        
+        /* Testimonial Cards */
+        .testimonial-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-rating {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .testimonial-author h5 {
+            margin-bottom: 0;
+            font-weight: 600;
+        }
+        
+        .testimonial-author p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        /* FAQs */
+        .accordion-item {
+            margin-bottom: 15px;
+            border: none;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .accordion-button {
+            font-weight: 600;
+            padding: 15px 20px;
+            color: var(--primary-color);
+            background-color: white;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            color: var(--primary-color);
+            background-color: var(--light-color);
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/pattern.png');
+            opacity: 0.1;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            padding: 30px;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 20px;
+        }
+        
+        .footer h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer h5 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .social-icons {
+            margin-top: 25px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .footer-contact {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-contact li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        .footer hr {
+            border-color: rgba(255, 255, 255, 0.1);
+            margin: 30px 0;
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0;
+        }
+        
+        .footer-bottom-links {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .footer-bottom-links li {
+            margin-left: 20px;
+        }
+        
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-bottom-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 991px) {
+            .section {
+                padding: 80px 0;
+            }
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            .cta-content h2 {
+                font-size: 2.2rem;
+            }
+            .process-steps {
+                flex-wrap: wrap;
+            }
+            .process-step {
+                width: 50%;
+                margin-bottom: 40px;
+            }
+            .process-steps::before {
+                display: none;
+            }
+            .footer-bottom-links {
+                justify-content: flex-start;
+                margin-top: 15px;
+            }
+            .footer-bottom-links li {
+                margin-left: 0;
+                margin-right: 20px;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .section {
+                padding: 60px 0;
+            }
+            .page-header {
+                padding: 100px 0 40px;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            .service-category-header {
+                padding: 20px;
+            }
+            .service-icon {
+                width: 60px;
+                height: 60px;
+            }
+            .service-icon i {
+                font-size: 1.8rem;
+            }
+            .service-category-header h3 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 450px) {
+            .section {
+                padding: 40px 0;
+            }
+            .page-header {
+                padding: 80px 0 30px;
+            }
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            .breadcrumb {
+                font-size: 0.9rem;
+            }
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+            .section-header p {
+                font-size: 1rem;
+            }
+            .service-category-header {
+                padding: 15px;
+            }
+            .service-icon {
+                width: 50px;
+                height: 50px;
+                margin-bottom: 15px;
+            }
+            .service-icon i {
+                font-size: 1.5rem;
+            }
+            .service-category-header h3 {
+                font-size: 1.3rem;
+            }
+            .service-category-content {
+                padding: 15px;
+            }
+            .process-step {
+                width: 100%;
+            }
+            .step-number {
+                width: 70px;
+                height: 70px;
+            }
+            .step-number span {
+                font-size: 1.5rem;
+            }
+            .step-content h4 {
+                font-size: 1.2rem;
+            }
+            .accordion-button {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+            }
+            .cta-content {
+                padding: 20px 15px;
+            }
+            .cta-content h2 {
+                font-size: 1.6rem;
+            }
+            .cta-buttons .btn {
+                width: 100%;
+                margin: 5px 0 !important;
+            }
+        }
+         html,body{
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body>
+     <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="Cash Checking Services Logo" height="40">
+                Cash Checking Services
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="currency.html">Rates</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#locations">Locations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <h1>Our Services</h1>
+                    <p>Fast, reliable financial services for your everyday needs</p>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Services</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Categories -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Financial Services We Offer</h2>
+                <p>Comprehensive solutions for all your financial needs</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-category">
+                        <div class="service-category-header">
+                            <div class="service-icon">
+                                <i class="fas fa-money-check-alt"></i>
+                            </div>
+                            <h3>Check Cashing</h3>
+                        </div>
+                        <div class="service-category-content">
+                            <p>Convert your checks to cash quickly without the hassle of a bank account. We cash various types of checks at competitive rates.</p>
+                            <ul class="service-feature-list">
+                                <li>Payroll Checks</li>
+                                <li>Government Checks</li>
+                                <li>Personal Checks</li>
+                                <li>Insurance Checks</li>
+                                <li>Money Orders</li>
+                            </ul>
+                            <a href="check-cashing.html" class="btn btn-primary w-100">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-category">
+                        <div class="service-category-header">
+                            <div class="service-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h3>Money Transfer</h3>
+                        </div>
+                        <div class="service-category-content">
+                            <p>Send money to friends and family locally or internationally with our secure and fast money transfer service.</p>
+                            <ul class="service-feature-list">
+                                <li>Domestic Transfers</li>
+                                <li>International Remittances</li>
+                                <li>Direct to Bank Account</li>
+                                <li>Cash Pickup Options</li>
+                                <li>Mobile Wallet Transfers</li>
+                            </ul>
+                            <a href="money-transfer.html" class="btn btn-primary w-100">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-category">
+                        <div class="service-category-header">
+                            <div class="service-icon">
+                                <i class="fas fa-file-invoice"></i>
+                            </div>
+                            <h3>Bill Payment</h3>
+                        </div>
+                        <div class="service-category-content">
+                            <p>Pay all your essential bills in one convenient location. Save time and avoid late fees with our bill payment service.</p>
+                            <ul class="service-feature-list">
+                                <li>Utility Bills</li>
+                                <li>Phone & Internet Bills</li>
+                                <li>Credit Card Payments</li>
+                                <li>Loan Installments</li>
+                                <li>Subscription Services</li>
+                            </ul>
+                            <a href="bill-payment.html" class="btn btn-primary w-100">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-category">
+                        <div class="service-category-header">
+                            <div class="service-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <h3>Currency Exchange</h3>
+                        </div>
+                        <div class="service-category-content">
+                            <p>Exchange foreign currency at competitive rates. We offer better rates than banks and airport kiosks.</p>
+                            <ul class="service-feature-list">
+                                <li>Major World Currencies</li>
+                                <li>Competitive Exchange Rates</li>
+                                <li>No Hidden Fees</li>
+                                <li>Bulk Exchange Discounts</li>
+                                <li>Currency Buying & Selling</li>
+                            </ul>
+                            <a href="currency-exchange.html" class="btn btn-primary w-100">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-category">
+                        <div class="service-category-header">
+                            <div class="service-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <h3>Prepaid Cards</h3>
+                        </div>
+                        <div class="service-category-content">
+                            <p>Get the convenience of a debit card without a bank account. Our prepaid cards are accepted worldwide.</p>
+                            <ul class="service-feature-list">
+                                <li>Reloadable Cards</li>
+                                <li>No Credit Check Required</li>
+                                <li>Online Account Management</li>
+                                <li>Bill Pay Feature</li>
+                                <li>ATM Access</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary w-100">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="service-category">
+                        <div class="service-category-header">
+                            <div class="service-icon">
+                                <i class="fas fa-hand-holding-usd"></i>
+                            </div>
+                            <h3>Payday Loans</h3>
+                        </div>
+                        <div class="service-category-content">
+                            <p>Short-term loans to help you bridge financial gaps between paychecks when unexpected expenses arise.</p>
+                            <ul class="service-feature-list">
+                                <li>Fast Approval Process</li>
+                                <li>Minimal Documentation</li>
+                                <li>Fixed Fees & Terms</li>
+                                <li>No Collateral Required</li>
+                                <li>Flexible Repayment Options</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary w-100">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Details -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Why Choose Our Services</h2>
+                <p>Benefits that set us apart from traditional banking</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-detail">
+                        <div class="service-detail-header">
+                            <h3><i class="fas fa-bolt"></i> Fast & Convenient</h3>
+                        </div>
+                        <div class="service-detail-content">
+                            <div class="service-detail-image">
+                                <img src="images/fast-service.jpg" alt="Fast Service">
+                            </div>
+                            <p>Our services are designed for speed and convenience. No long wait times or complicated procedures. Most transactions can be completed in minutes, not days.</p>
+                            <p>With extended business hours and multiple locations, we're available when and where you need us. No appointment necessary – just walk in and we'll take care of your financial needs right away.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-detail">
+                        <div class="service-detail-header">
+                            <h3><i class="fas fa-shield-alt"></i> Secure & Reliable</h3>
+                        </div>
+                        <div class="service-detail-content">
+                            <div class="service-detail-image">
+                                <img src="images/secure-service.jpg" alt="Secure Service">
+                            </div>
+                            <p>Security is our top priority. We employ industry-standard encryption and verification protocols to ensure your transactions are safe and your information is protected.</p>
+                            <p>Our staff is trained to follow strict security procedures and compliance standards. Every transaction is carefully verified and documented, giving you peace of mind with every service we provide.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-detail">
+                        <div class="service-detail-header">
+                            <h3><i class="fas fa-percentage"></i> Competitive Rates</h3>
+                        </div>
+                        <div class="service-detail-content">
+                            <div class="service-detail-image">
+                                <img src="images/competitive-rates.jpg" alt="Competitive Rates">
+                            </div>
+                            <p>We offer some of the most competitive rates in the industry. Our transparent fee structure means you know exactly what you're paying, with no hidden charges or surprises.</p>
+                            <p>Regular customers can benefit from our loyalty program, which provides discounted rates and special offers. The more you use our services, the more you save – it's that simple.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-detail">
+                        <div class="service-detail-header">
+                            <h3><i class="fas fa-users"></i> Personalized Service</h3>
+                        </div>
+                        <div class="service-detail-content">
+                            <div class="service-detail-image">
+                                <img src="images/personalized-service.jpg" alt="Personalized Service">
+                            </div>
+                            <p>We pride ourselves on providing personalized service that traditional banks often lack. Our knowledgeable staff takes the time to understand your specific needs and recommend the best solutions.</p>
+                            <p>No account minimums or credit checks for most services. We serve everyone with respect and dignity, regardless of financial background or banking history. Our goal is to help you manage your money your way.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Transparent Pricing</h2>
+                <p>Clear and competitive fees for all services</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>Check Cashing</h3>
+                            <p>Cash your checks instantly</p>
+                        </div>
+                        <div class="pricing-amount">
+                            1.0-2.5% <span>of check amount</span>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li>Government Checks: 1.0%</li>
+                                <li>Payroll Checks: 1.5%</li>
+                                <li>Tax Refund Checks: 1.75%</li>
+                                <li>Insurance Checks: 2.0%</li>
+                                <li>Personal Checks: 2.5%</li>
+                            </ul>
+                            <a href="check-cashing.html" class="btn btn-outline-primary w-100">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>Money Transfer</h3>
+                            <p>Send money anywhere</p>
+                        </div>
+                        <div class="pricing-amount">
+                            ₹100-500 <span>per transfer</span>
+                        </div>
+                      <div class="pricing-features">
+                            <ul>
+                                <li>Up to ₹10,000: ₹100</li>
+                                <li>₹10,001-₹50,000: ₹200</li>
+                                <li>₹50,001-₹100,000: ₹350</li>
+                                <li>Above ₹100,000: ₹500</li>
+                                <li>International: Additional fees apply</li>
+                            </ul>
+                            <a href="money-transfer.html" class="btn btn-outline-primary w-100">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>Bill Payment</h3>
+                            <p>Pay bills conveniently</p>
+                        </div>
+                        <div class="pricing-amount">
+                            ₹20-50 <span>per bill</span>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li>Utility Bills: ₹20</li>
+                                <li>Phone Bills: ₹20</li>
+                                <li>Credit Card Bills: ₹30</li>
+                                <li>Loan Payments: ₹40</li>
+                                <li>Other Bills: ₹30-50</li>
+                            </ul>
+                            <a href="bill-payment.html" class="btn btn-outline-primary w-100">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Testimonials -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Customer Testimonials</h2>
+                <p>What our satisfied customers say about our services</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"I've been using their check cashing service for over 3 years now. The staff is always friendly and the process is quick. Much better than waiting for my bank to clear checks!"</p>
+                        <div class="testimonial-author">
+              
+                            <div>
+                                <h5>Rajesh Sharma</h5>
+                                <p>Delhi</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="testimonial-text">"Their money transfer service has been a lifesaver for me. I regularly send money to my parents in another city, and it always reaches them quickly. The rates are reasonable too."</p>
+                        <div class="testimonial-author">
+                     
+                            <div>
+                                <h5>Priya Patel</h5>
+                                <p>Mumbai</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"I love that I can pay all my bills in one place. It saves me so much time every month, and their staff always helps me understand my bills better. Great service!"</p>
+                        <div class="testimonial-author">
+                            
+                            <div>
+                                <h5>Amit Kumar</h5>
+                                <p>Bangalore</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center" data-aos="zoom-in">
+                    <div class="cta-content">
+                        <h2>Ready to Get Started?</h2>
+                        <p>Visit any of our locations today or contact us to learn more about our services</p>
+                        <div class="cta-buttons mt-4">
+                            <a href="contact.html" class="btn btn-primary btn-lg">Contact Us</a>
+                            <a href="index.html#locations" class="btn btn-outline-light btn-lg ms-2">Find Nearest Location</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4>Cash Checking Services</h4>
+                    <p>Your trusted partner for quick and secure financial services since 1995.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="check-cashing.html">Check Cashing</a></li>
+                        <li><a href="money-transfer.html">Money Transfers</a></li>
+                        <li><a href="bill-payment.html">Bill Payments</a></li>
+                        <li><a href="currency-exchange.html">Currency Exchange</a></li>
+                        <li><a href="#">Payday Loans</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="about-us.html">About Us</a></li>
+                        <li><a href="index.html#locations">Locations</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Financial Street, New Delhi, 110001</li>
+                        <li><i class="fas fa-phone"></i> +91 1234-567-890</li>
+                        <li><i class="fas fa-envelope"></i> info@cashcheckingservices.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 8:00 AM - 8:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="copyright">© 2023 Cash Checking Services. All rights reserved.</p>
+                </div>
+                <div class="col-md-6">
+                    <ul class="footer-bottom-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts would go here -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // =========================
+        // Initialize AOS Animations
+        // =========================
+        AOS.init({
+            duration: 800,
+            easing: 'ease',
+            once: true,
+            mirror: false
+        });
+
+        // =========================
+        // Navbar Scroll Effect
+        // =========================
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', function() {
+            navbar.classList.toggle('navbar-scrolled', window.scrollY > 50);
+        });
+
+        // =========================
+        // Smooth Scroll for Nav Links
+        // =========================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    const navbarHeight = navbar.offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - navbarHeight;
+
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile menu if open
+                    const navbarToggler = document.querySelector('.navbar-toggler');
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarToggler.click();
+                    }
+                }
+            });
+        });
+
+        // =========================
+        // Hover Effects (Icons, Pricing, Process, Service Images)
+        // =========================
+
+        // Service Category Icons
+        document.querySelectorAll('.service-category .service-icon').forEach(icon => {
+            icon.closest('.service-category').addEventListener('mouseenter', () => {
+                icon.classList.add('hovered');
+            });
+            icon.closest('.service-category').addEventListener('mouseleave', () => {
+                icon.classList.remove('hovered');
+            });
+        });
+
+        // Pricing Cards
+        document.querySelectorAll('.pricing-card .pricing-amount').forEach(amount => {
+            amount.closest('.pricing-card').addEventListener('mouseenter', () => {
+                amount.classList.add('hovered');
+            });
+            amount.closest('.pricing-card').addEventListener('mouseleave', () => {
+                amount.classList.remove('hovered');
+            });
+        });
+
+        // Process Steps
+        document.querySelectorAll('.process-step').forEach((step, index) => {
+            step.setAttribute('data-aos', 'fade-up');
+            step.setAttribute('data-aos-delay', ((index + 1) * 100).toString());
+
+            const stepNumber = step.querySelector('.step-number');
+            if (stepNumber) {
+                step.addEventListener('mouseenter', () => stepNumber.classList.add('hovered'));
+                step.addEventListener('mouseleave', () => stepNumber.classList.remove('hovered'));
+            }
+        });
+
+        // Service Detail Images
+        document.querySelectorAll('.service-detail-image img').forEach(image => {
+            const container = image.closest('.service-detail-image');
+            container.addEventListener('mouseenter', () => image.classList.add('hovered'));
+            container.addEventListener('mouseleave', () => image.classList.remove('hovered'));
+        });
+
+        // =========================
+        // Animate Accordion Items
+        // =========================
+        document.querySelectorAll('.accordion-item').forEach((item, index) => {
+            item.setAttribute('data-aos', 'fade-up');
+            item.setAttribute('data-aos-delay', ((index + 1) * 100).toString());
+        });
+
+        // =========================
+        // CTA Hover Effect
+        // =========================
+        const ctaSection = document.querySelector('.cta-section');
+        if (ctaSection) {
+            const ctaContent = ctaSection.querySelector('.cta-content');
+            if (ctaContent) {
+                ctaSection.addEventListener('mouseenter', () => ctaContent.classList.add('hovered'));
+                ctaSection.addEventListener('mouseleave', () => ctaContent.classList.remove('hovered'));
+            }
+        }
+
+        // =========================
+        // Highlight Active Link
+        // =========================
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+
+
+</body>
+</html>

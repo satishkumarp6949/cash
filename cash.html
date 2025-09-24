@@ -1,0 +1,1421 @@
+# Check Cashing Page with Internal CSS
+
+Here's the complete check-cashing.html file with internal CSS only:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Cashing Services | Cash Checking Services</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Main Colors - 500 Rps note theme */
+        :root {
+            --primary-color: #2e6f2e;
+            --secondary-color: #4d8c4a;
+            --accent-color: #d4af37;
+            --light-color: #e9f5e9;
+            --dark-color: #1a3d1a;
+            --text-color: #333;
+            --bg-light: #f8f9fa;
+            --bg-dark: #343a40;
+        }
+        
+        /* Global Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: var(--dark-color);
+            font-weight: 600;
+            padding: 10px 25px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c69c22;
+            border-color: #c69c22;
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-outline-light {
+            color: white;
+            border-color: white;
+            font-weight: 600;
+        }
+        
+        .btn-outline-light:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-scrolled {
+            padding: 8px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Page Header Styles */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 120px 0 50px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/pattern.png');
+            opacity: 0.1;
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .breadcrumb {
+            background: transparent;
+            margin-top: 20px;
+        }
+        
+        .breadcrumb-item a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item a:hover {
+            color: white;
+        }
+        
+        .breadcrumb-item.active {
+            color: white;
+        }
+        
+        .breadcrumb-item+.breadcrumb-item::before {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Check Cashing Intro Section */
+        .check-cashing-intro img {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+        }
+        
+        /* Process Cards */
+        .process-card {
+            background-color: white;
+            padding: 30px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .process-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .process-icon {
+            width: 90px;
+            height: 90px;
+            background-color: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+        
+        .process-icon i {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+        }
+        
+        .process-number {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 30px;
+            height: 30px;
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            border-radius: 50%;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .process-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        /* Check Type Cards */
+        .check-type-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .check-type-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--light-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .card-icon i {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+        
+        .check-type-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .check-rate {
+            display: inline-block;
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+        
+        /* Calculator Section */
+        .calculator-wrapper {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+        
+        .calculator-form .form-control, .calculator-form .form-select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        
+        /* Requirements Section */
+        .requirements-list ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .requirements-list li {
+            display: flex;
+            margin-bottom: 25px;
+            align-items: flex-start;
+        }
+        
+        .requirements-list i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            min-width: 30px;
+        }
+        
+        .requirements-list h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        .requirements-note {
+            border-radius: 10px;
+            height: 100%;
+        }
+        
+        .requirements-note h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        /* Testimonials Section */
+        .testimonial-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+        
+        .testimonial-rating {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .testimonial-author h5 {
+            margin-bottom: 0;
+            font-weight: 600;
+        }
+        
+        .testimonial-author p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        /* FAQ Section */
+        .accordion-item {
+            margin-bottom: 15px;
+            border: none;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .accordion-button {
+            font-weight: 600;
+            padding: 15px 20px;
+            color: var(--primary-color);
+            background-color: white;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            color: var(--primary-color);
+            background-color: var(--light-color);
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/pattern.png');
+            opacity: 0.1;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            padding: 30px;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 20px;
+        }
+        
+        .footer h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer h5 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .social-icons {
+            margin-top: 25px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .footer-contact {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-contact li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        .footer hr {
+            border-color: rgba(255, 255, 255, 0.1);
+            margin: 30px 0;
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0;
+        }
+        
+        .footer-bottom-links {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .footer-bottom-links li {
+            margin-left: 20px;
+        }
+        
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-bottom-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 991px) {
+            .section {
+                padding: 80px 0;
+            }
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            .cta-content h2 {
+                font-size: 2.2rem;
+            }
+            .footer-bottom-links {
+                justify-content: flex-start;
+                margin-top: 15px;
+            }
+            .footer-bottom-links li {
+                margin-left: 0;
+                margin-right: 20px;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .section {
+                padding: 60px 0;
+            }
+            .page-header {
+                padding: 100px 0 40px;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            .process-icon {
+                width: 70px;
+                height: 70px;
+            }
+            .process-icon i {
+                font-size: 1.8rem;
+            }
+            .calculator-wrapper {
+                padding: 25px;
+            }
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+            .cta-buttons {
+                display: flex;
+                flex-direction: column;
+            }
+            .cta-buttons .btn {
+                margin: 5px 0;
+            }
+        }
+        
+        @media (max-width: 450px) {
+            .section {
+                padding: 40px 0;
+            }
+            .page-header {
+                padding: 80px 0 30px;
+            }
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            .breadcrumb {
+                font-size: 0.9rem;
+            }
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+            .section-header p {
+                font-size: 1rem;
+            }
+            .process-card, .check-type-card, .testimonial-card {
+                padding: 20px 15px;
+            }
+            .process-icon {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 15px;
+            }
+            .process-icon i {
+                font-size: 1.5rem;
+            }
+            .process-number {
+                width: 25px;
+                height: 25px;
+                font-size: 0.8rem;
+            }
+            .process-card h3, .check-type-card h3 {
+                font-size: 1.2rem;
+            }
+            .card-icon {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 15px;
+            }
+            .card-icon i {
+                font-size: 1.5rem;
+            }
+            .calculator-wrapper {
+                padding: 20px 15px;
+            }
+            .calculator-form .form-control, .calculator-form .form-select {
+                padding: 10px;
+            }
+            .requirements-list h4 {
+                font-size: 1.1rem;
+            }
+            .requirements-list i {
+                font-size: 1.2rem;
+            }
+            .testimonial-avatar {
+                width: 40px;
+                height: 40px;
+            }
+            .testimonial-author h5 {
+                font-size: 1rem;
+            }
+            .accordion-button {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+            }
+            .cta-content {
+                padding: 20px 15px;
+            }
+            .cta-content h2 {
+                font-size: 1.6rem;
+            }
+            .cta-content p {
+                font-size: 1rem;
+            }
+            .cta-buttons .btn {
+                width: 100%;
+                margin: 5px 0 !important;
+            }
+            .footer {
+                padding: 50px 0 20px;
+            }
+            .footer h4 {
+                font-size: 1.3rem;
+            }
+            .footer h5 {
+                font-size: 1.1rem;
+            }
+            .social-icons a {
+                width: 35px;
+                height: 35px;
+            }
+        }
+         html,body{
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body>
+     <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="Cash Checking Services Logo" height="40">
+                Cash Checking Services
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="currency.html">Rates</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#locations">Locations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <h1>Check Cashing Services</h1>
+                    <p>Quick, convenient, and reliable check cashing with competitive rates</p>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Check Cashing</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Check Cashing Section -->
+    <section class="section check-cashing-intro">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <div class="section-header">
+                        <h2>Cash Your Checks Instantly</h2>
+                        <p>No bank account? No problem!</p>
+                    </div>
+                    <p>Our check cashing service allows you to get immediate access to your money without the wait times associated with traditional banking. We accept various types of checks and provide instant cash with minimal processing time.</p>
+                    <p>Whether you need to cash a payroll check, government check, or personal check, our experienced staff will help you complete your transaction quickly and efficiently.</p>
+                    <div class="mt-4">
+                        <a href="#check-types" class="btn btn-primary">Learn About Check Types</a>
+                        <a href="#calculator" class="btn btn-outline-primary ms-2">Calculate Fee</a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <img src="images/five.jpg" alt="Check Cashing Service" class="img-fluid rounded-lg shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section bg-light how-it-works">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>How Our Check Cashing Works</h2>
+                <p>Simple 3-Step Process</p>
+            </div>
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="process-card">
+                        <div class="process-icon">
+                            <i class="fas fa-id-card"></i>
+                            <span class="process-number">1</span>
+                        </div>
+                        <h3>Present ID & Check</h3>
+                        <p>Bring a valid government-issued photo ID and the check you want to cash to any of our locations.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="process-card">
+                        <div class="process-icon">
+                            <i class="fas fa-search-dollar"></i>
+                            <span class="process-number">2</span>
+                        </div>
+                        <h3>Verification</h3>
+                        <p>Our staff will verify your identification and check details to ensure everything is in order.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="process-card">
+                        <div class="process-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                            <span class="process-number">3</span>
+                        </div>
+                        <h3>Receive Cash</h3>
+                        <p>After a quick verification process, receive your cash instantly minus our small service fee.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Check Types Section -->
+    <section id="check-types" class="section check-types">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Types of Checks We Cash</h2>
+                <p>We accept a wide variety of checks to serve your needs</p>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="check-type-card">
+                        <div class="card-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <h3>Payroll Checks</h3>
+                        <p>Cash your salary and wage checks from any legitimate business with our competitive rates.</p>
+                        <span class="check-rate">Fee: 1.5% of check amount</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="check-type-card">
+                        <div class="card-icon">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h3>Government Checks</h3>
+                        <p>Tax refunds, social security, and other government-issued checks cashed at lower rates.</p>
+                        <span class="check-rate">Fee: 1.0% of check amount</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="check-type-card">
+                        <div class="card-icon">
+                            <i class="fas fa-money-check"></i>
+                        </div>
+                        <h3>Personal Checks</h3>
+                        <p>We cash personal checks with proper verification to ensure security and compliance.</p>
+                        <span class="check-rate">Fee: 2.5% of check amount</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="check-type-card">
+                        <div class="card-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h3>Insurance Checks</h3>
+                        <p>Cash insurance settlement and claim checks with our efficient processing system.</p>
+                        <span class="check-rate">Fee: 2.0% of check amount</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="check-type-card">
+                        <div class="card-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3>Cashier's Checks</h3>
+                        <p>Bank-issued cashier's checks cashed with our secure and reliable service.</p>
+                        <span class="check-rate">Fee: 1.25% of check amount</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="check-type-card">
+                        <div class="card-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3>Business Checks</h3>
+                        <p>Cash checks from businesses including vendor payments and commissions.</p>
+                        <span class="check-rate">Fee: 1.75% of check amount</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fee Calculator Section -->
+    <section id="calculator" class="section calculator-section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mx-auto">
+                    <div class="calculator-wrapper" data-aos="fade-up">
+                        <div class="section-header text-center">
+                            <h2>Check Cashing Fee Calculator</h2>
+                            <p>Estimate your fee before you visit</p>
+                        </div>
+                        <form id="checkCalculatorForm" class="calculator-form">
+                            <div class="mb-3">
+                                <label for="checkAmount" class="form-label">Check Amount (₹)</label>
+                                <input type="number" class="form-control" id="checkAmount" placeholder="Enter check amount" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="checkType" class="form-label">Check Type</label>
+                                <select class="form-select" id="checkType" required>
+                                    <option value="" selected disabled>Select check type</option>
+                                    <option value="payroll">Payroll Check (1.5%)</option>
+                                    <option value="government">Government Check (1.0%)</option>
+                                    <option value="personal">Personal Check (2.5%)</option>
+                                    <option value="insurance">Insurance Check (2.0%)</option>
+                                    <option value="cashier">Cashier's Check (1.25%)</option>
+                                    <option value="business">Business Check (1.75%)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Calculate Fee</button>
+                        </form>
+                        <div id="calculationResult" class="mt-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requirements Section -->
+    <section class="section requirements-section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>What You Need to Cash a Check</h2>
+                <p>Required documents and information</p>
+            </div>
+            <div class="row mt-5">
+                <div class="col-md-6" data-aos="fade-right">
+                    <div class="requirements-list">
+                        <h3>Required Documents</h3>
+                        <ul>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Valid Government-Issued Photo ID</h4>
+                                    <p>Driver's license, passport, or other government-issued ID</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Secondary ID (Sometimes Required)</h4>
+                                    <p>Credit card, social security card, or other identification</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>The Check to be Cashed</h4>
+                                    <p>Must be properly endorsed with your signature on the back</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Proof of Address</h4>
+                                    <p>For certain check types or higher amounts</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-left">
+                    <div class="requirements-note bg-light p-4 rounded">
+                        <h3>Important Information</h3>
+                        <p>For your security and to comply with regulations, we verify all checks before cashing them. This helps protect both you and our business from fraud.</p>
+                        <div class="alert alert-info">
+                            <h5><i class="fas fa-info-circle"></i> Please Note:</h5>
+                            <ul class="mb-0">
+                                <li>All checks must be valid and not post-dated</li>
+                                <li>Checks must be endorsed in person</li>
+                                <li>We may need to call the issuer to verify larger checks</li>
+                                <li>Maximum check amounts may apply</li>
+                            </ul>
+                        </div>
+                        <p class="mt-3">Our staff is trained to assist you with any questions or concerns about the check cashing process. Don't hesitate to ask for help when you visit one of our locations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section bg-light testimonials-section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>What Our Customers Say</h2>
+                <p>Trusted by thousands of satisfied clients</p>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <div class="row">
+                                    <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="100">
+                                        <div class="testimonial-card">
+                                            <div class="testimonial-rating">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <p class="testimonial-text">"I've been using their check cashing services for over a year now. The staff is always friendly and the process is quick and simple. Highly recommended!"</p>
+                                            <div class="testimonial-author">
+                                                <img src="images/testimonial-1.jpg" alt="Rahul Sharma" class="testimonial-avatar">
+                                                <div>
+                                                    <h5>Rahul Sharma</h5>
+                                                    <p>Regular Customer</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="200">
+                                        <div class="testimonial-card">
+                                            <div class="testimonial-rating">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star-half-alt"></i>
+                                                 </div>
+                                            <p class="testimonial-text">"The convenience of cashing my payroll checks without having a bank account has been a lifesaver. Their rates are fair and the service is fast."</p>
+                                            <div class="testimonial-author">
+                                                <img src="images/testimonial-2.jpg" alt="Priya Patel" class="testimonial-avatar">
+                                                <div>
+                                                    <h5>Priya Patel</h5>
+                                                    <p>Delhi, India</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="300">
+                                        <div class="testimonial-card">
+                                            <div class="testimonial-rating">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <p class="testimonial-text">"When I needed to cash a large insurance check quickly, they were professional and efficient. The entire process took less than 10 minutes!"</p>
+                                            <div class="testimonial-author">
+                                                <img src="images/testimonial-3.jpg" alt="Anil Kumar" class="testimonial-avatar">
+                                                <div>
+                                                    <h5>Anil Kumar</h5>
+                                                    <p>Business Owner</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <div class="row">
+                                    <div class="col-md-4 mb-4">
+                                        <div class="testimonial-card">
+                                            <div class="testimonial-rating">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <p class="testimonial-text">"The calculator on their website helped me know exactly what to expect. No surprises and very transparent about their fees."</p>
+                                            <div class="testimonial-author">
+                                                <img src="images/testimonial-4.jpg" alt="Neha Gupta" class="testimonial-avatar">
+                                                <div>
+                                                    <h5>Neha Gupta</h5>
+                                                    <p>Student</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-4">
+                                        <div class="testimonial-card">
+                                            <div class="testimonial-rating">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </div>
+                                            <p class="testimonial-text">"Their staff went above and beyond to help me with a complicated check. Very patient and knowledgeable about the process."</p>
+                                            <div class="testimonial-author">
+                                                <img src="images/testimonial-5.jpg" alt="Vikram Singh" class="testimonial-avatar">
+                                                <div>
+                                                    <h5>Vikram Singh</h5>
+                                                    <p>Contractor</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-4">
+                                        <div class="testimonial-card">
+                                            <div class="testimonial-rating">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star-half-alt"></i>
+                                            </div>
+                                            <p class="testimonial-text">"I appreciate the security measures they take. Makes me feel confident that my transactions are protected and handled properly."</p>
+                                            <div class="testimonial-author">
+                                                <img src="images/testimonial-6.jpg" alt="Meera Reddy" class="testimonial-avatar">
+                                                <div>
+                                                    <h5>Meera Reddy</h5>
+                                                    <p>Accountant</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section faq-section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about our check cashing services</p>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto" data-aos="fade-up" data-aos-delay="100">
+                    <div class="accordion" id="checkCashingFAQ">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    What types of identification do I need to cash a check?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#checkCashingFAQ">
+                                <div class="accordion-body">
+                                    You'll need a valid government-issued photo ID such as a driver's license, passport, or state ID card. For certain check types or larger amounts, we may require a second form of identification or additional verification.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Is there a limit to the check amount you will cash?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#checkCashingFAQ">
+                                <div class="accordion-body">
+                                    Yes, we have limits that vary based on the type of check and your history with our service. For first-time customers, the limit is generally lower. For regular customers with established history, we can cash larger checks. Please contact your local branch for specific limit information.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    How do you determine your check cashing fees?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#checkCashingFAQ">
+                                <div class="accordion-body">
+                                    Our fees are based on the type of check and the amount. Government checks have the lowest rates (typically 1%), while personal checks have higher rates (around 2.5%) due to the increased verification needed. Our fees are clearly posted in all our locations and are competitive within the industry.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    How long does the check cashing process take?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#checkCashingFAQ">
+                                <div class="accordion-body">
+                                    For most standard checks (payroll, government), the process takes just 5-10 minutes. For larger checks or certain types like personal or insurance checks, it may take 15-20 minutes as we conduct additional verification to ensure security.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    Can I cash a check that's not in my name?
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#checkCashingFAQ">
+                                <div class="accordion-body">
+                                    Generally, no. Checks must be made out to the person cashing them. The only exception is if you have proper documentation showing you're legally authorized to cash it (such as power of attorney or business authorization). This is for security purposes and to prevent fraud.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5" data-aos="fade-up">
+                <p>Still have questions? Contact us directly.</p>
+                <a href="index.html#contact" class="btn btn-primary">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center" data-aos="zoom-in">
+                    <div class="cta-content">
+                        <h2>Ready to Cash Your Check?</h2>
+                        <p>Visit any of our convenient locations today. No appointment necessary!</p>
+                        <div class="cta-buttons mt-4">
+                            <a href="index.html#locations" class="btn btn-primary btn-lg">Find Nearest Location</a>
+                            <a href="tel:+911234567890" class="btn btn-outline-light btn-lg ms-2">Call Us: +91 1234-567-890</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4>Cash Checking Services</h4>
+                    <p>Your trusted partner for quick and secure financial services since 1995.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="check-cashing.html">Check Cashing</a></li>
+                        <li><a href="#">Money Transfers</a></li>
+                        <li><a href="#">Bill Payments</a></li>
+                        <li><a href="#">Currency Exchange</a></li>
+                        <li><a href="#">Payday Loans</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#locations">Locations</a></li>
+                        <li><a href="index.html#careers">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Financial Street, New Delhi, 110001</li>
+                        <li><i class="fas fa-phone"></i> +91 1234-567-890</li>
+                        <li><i class="fas fa-envelope"></i> info@cashcheckingservices.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 8:00 AM - 8:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="copyright">© 2023 Cash Checking Services. All rights reserved.</p>
+                </div>
+                <div class="col-md-6">
+                    <ul class="footer-bottom-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+ 
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize AOS
+    AOS.init({
+        duration: 800,
+        easing: 'ease',
+        once: true,
+        mirror: false
+    });
+
+    // Navbar scroll effect
+    const navbar = document.querySelector('.navbar');
+    if (navbar) {
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+
+            if (targetElement && navbar) {
+                const navbarHeight = navbar.offsetHeight;
+                const targetPosition = targetElement.offsetTop - navbarHeight;
+
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+
+                // Close mobile menu if open
+                const navbarToggler = document.querySelector('.navbar-toggler');
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+                    navbarToggler.click();
+                }
+            }
+        });
+    });
+
+    // Check cashing calculator
+    const calculatorForm = document.getElementById('checkCalculatorForm');
+    const resultDiv = document.getElementById('calculationResult');
+
+    if (calculatorForm) {
+        calculatorForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const amount = parseFloat(document.getElementById('checkAmount').value);
+            const checkType = document.getElementById('checkType').value;
+
+            if (isNaN(amount) || amount <= 0) {
+                resultDiv.innerHTML = `<div class="alert alert-danger">Please enter a valid check amount.</div>`;
+                return;
+            }
+
+            let rate = 0;
+            switch (checkType) {
+                case 'payroll': rate = 0.015; break;
+                case 'government': rate = 0.01; break;
+                case 'personal': rate = 0.025; break;
+                case 'insurance': rate = 0.02; break;
+                case 'cashier': rate = 0.0125; break;
+                case 'business': rate = 0.0175; break;
+                default: rate = 0; break;
+            }
+
+            const fee = amount * rate;
+            const netAmount = amount - fee;
+
+            resultDiv.innerHTML = `
+                <div class="alert alert-success">
+                    <h5 class="mb-3">Fee Calculation Results:</h5>
+                    <div class="row">
+                        <div class="col-6 text-start">Check Amount:</div>
+                        <div class="col-6 text-end">₹${amount.toFixed(2)}</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 text-start">Service Fee (${(rate * 100).toFixed(2)}%):</div>
+                        <div class="col-6 text-end">₹${fee.toFixed(2)}</div>
+                    </div>
+                    <hr>
+                    <div class="row fw-bold">
+                        <div class="col-6 text-start">You Receive:</div>
+                        <div class="col-6 text-end">₹${netAmount.toFixed(2)}</div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    // Testimonial carousel
+    const testimonialCarousel = document.getElementById('testimonialCarousel');
+    if (testimonialCarousel) {
+        new bootstrap.Carousel(testimonialCarousel, {
+            interval: 5000
+        });
+    }
+});
+</script>
+
+    </script>
+   
+  
+    </body>
+</html>

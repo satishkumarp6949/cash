@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Payment Services | Cash Checking Services</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Main Colors - 500 Rps note theme */
+        :root {
+            --primary-color: #2e6f2e;
+            --secondary-color: #4d8c4a;
+            --accent-color: #d4af37;
+            --light-color: #e9f5e9;
+            --dark-color: #1a3d1a;
+            --text-color: #333;
+            --bg-light: #f8f9fa;
+            --bg-dark: #343a40;
+        }
+        
+        /* Global Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: var(--dark-color);
+            font-weight: 600;
+            padding: 10px 25px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c69c22;
+            border-color: #c69c22;
+        }
+        
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-scrolled {
+            padding: 8px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Page Header Styles */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 120px 0 50px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/pattern.png');
+            opacity: 0.1;
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .breadcrumb {
+            background: transparent;
+            margin-top: 20px;
+        }
+        
+        .breadcrumb-item a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item a:hover {
+            color: white;
+        }
+        
+        .breadcrumb-item.active {
+            color: white;
+        }
+        
+        /* Bill Categories */
+        .bill-category {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .bill-category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .bill-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--light-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .bill-icon i {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+        
+        .bill-category h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .bill-category p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        /* How It Works */
+        .steps-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .step-line {
+            position: absolute;
+            top: 40px;
+            width: 80%;
+            height: 3px;
+            background-color: var(--light-color);
+            left: 10%;
+            z-index: 1;
+        }
+        
+        .step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 15px;
+        }
+        
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border: 3px solid var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .step-icon i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+        
+        .step h4 {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* Bill Payment Form */
+        .form-section {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            padding: 40px;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .form-control, .form-select {
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+        
+        .form-select:focus, .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(46, 111, 46, 0.25);
+        }
+        
+        /* FAQ Section */
+        .accordion-item {
+            margin-bottom: 15px;
+            border: none;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .accordion-button {
+            font-weight: 600;
+            padding: 15px 20px;
+            color: var(--primary-color);
+            background-color: white;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            color: var(--primary-color);
+            background-color: var(--light-color);
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/pattern.png');
+            opacity: 0.1;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            padding: 30px;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 20px;
+        }
+        
+        .footer h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer h5 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .social-icons {
+            margin-top: 25px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .footer-contact {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-contact li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        .footer hr {
+            border-color: rgba(255, 255, 255, 0.1);
+            margin: 30px 0;
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0;
+        }
+        
+        .footer-bottom-links {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .footer-bottom-links li {
+            margin-left: 20px;
+        }
+        
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-bottom-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 991px) {
+            .section {
+                padding: 80px 0;
+            }
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            .cta-content h2 {
+                font-size: 2.2rem;
+            }
+            .footer-bottom-links {
+                justify-content: flex-start;
+                margin-top: 15px;
+            }
+            .footer-bottom-links li {
+                margin-left: 0;
+                margin-right: 20px;
+            }
+            .step-line {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .section {
+                padding: 60px 0;
+            }
+            .page-header {
+                padding: 100px 0 40px;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            .bill-category {
+                padding: 25px;
+                margin-bottom: 20px;
+            }
+            .form-section {
+                padding: 25px;
+            }
+            .step {
+                margin-bottom: 30px;
+            }
+        }
+        
+        @media (max-width: 450px) {
+            .section {
+                padding: 40px 0;
+            }
+            .page-header {
+                padding: 80px 0 30px;
+            }
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            .breadcrumb {
+                font-size: 0.9rem;
+            }
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+            .section-header p {
+                font-size: 1rem;
+            }
+            .bill-category {
+                padding: 20px 15px;
+            }
+            .bill-icon {
+                width: 60px;
+                height: 60px;
+            }
+            .bill-icon i {
+                font-size: 1.5rem;
+            }
+            .bill-category h3 {
+                font-size: 1.2rem;
+            }
+            .step-icon {
+                width: 60px;
+                height: 60px;
+            }
+            .step-icon i {
+                font-size: 1.5rem;
+            }
+            .step h4 {
+                font-size: 1.1rem;
+            }
+            .form-section {
+                padding: 20px 15px;
+            }
+            .accordion-button {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+            }
+            .cta-content {
+                padding: 20px 15px;
+            }
+            .cta-content h2 {
+                font-size: 1.6rem;
+            }
+            .cta-content p {
+                font-size: 1rem;
+            }
+            .cta-buttons .btn {
+                width: 100%;
+                margin: 5px 0 !important;
+            }
+        }
+         html,body{
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body>
+     <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="Cash Checking Services Logo" height="40">
+                Cash Checking Services
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="currency.html">Rates</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#locations">Locations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <h1>Bill Payment Services</h1>
+                    <p>Pay all your bills in one convenient location</p>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Bill Payment</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bill Categories Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Bill Payment Categories</h2>
+                <p>Pay all your essential bills under one roof</p>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bill-category">
+                        <div class="bill-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Electricity Bills</h3>
+                        <p>Pay electricity bills from all major providers across India. Avoid power cuts and late fees.</p>
+                        <a href="#bill-payment-form" class="btn btn-outline-primary">Pay Now</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bill-category">
+                        <div class="bill-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3>Mobile & Landline</h3>
+                        <p>Recharge prepaid mobile or pay postpaid bills for all telecom operators and landlines.</p>
+                        <a href="#bill-payment-form" class="btn btn-outline-primary">Pay Now</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bill-category">
+                        <div class="bill-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <h3>Water Bills</h3>
+                        <p>Pay your water utility bills for municipal corporations and private water suppliers.</p>
+                        <a href="#bill-payment-form" class="btn btn-outline-primary">Pay Now</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="bill-category">
+                        <div class="bill-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <h3>Internet & DTH</h3>
+                        <p>Pay bills for broadband internet services and DTH television subscriptions.</p>
+                        <a href="#bill-payment-form" class="btn btn-outline-primary">Pay Now</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="bill-category">
+                        <div class="bill-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3>Credit Card Bills</h3>
+                        <p>Pay your credit card bills for all major banks to avoid interest and late fees.</p>
+                        <a href="#bill-payment-form" class="btn btn-outline-primary">Pay Now</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="bill-category">
+                        <div class="bill-icon">
+                            <i class="fas fa-gas-pump"></i>
+                        </div>
+                        <h3>Gas & LPG</h3>
+                        <p>Pay for piped natural gas or book LPG cylinder refills with ease.</p>
+                        <a href="#bill-payment-form" class="btn btn-outline-primary">Pay Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>How It Works</h2>
+                <p>Pay your bills in 3 simple steps</p>
+            </div>
+            
+            <div class="steps-container mt-5">
+                <div class="step-line d-none d-md-block"></div>
+                <div class="row">
+                    <div class="col-md-4 step" data-aos="fade-up" data-aos-delay="100">
+                        <div class="step-icon">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <h4>Step 1: Choose Bill Type</h4>
+                        <p>Select the category and provider of the bill you want to pay</p>
+                    </div>
+                    <div class="col-md-4 step" data-aos="fade-up" data-aos-delay="200">
+                        <div class="step-icon">
+                            <i class="fas fa-keyboard"></i>
+                        </div>
+                        <h4>Step 2: Enter Details</h4>
+                        <p>Enter your account/customer ID and verify the bill amount</p>
+                    </div>
+                    <div class="col-md-4 step" data-aos="fade-up" data-aos-delay="300">
+                        <div class="step-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h4>Step 3: Make Payment</h4>
+                        <p>Pay using cash and receive instant payment confirmation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bill Payment Form Section -->
+    <section id="bill-payment-form" class="section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="section-header text-center" data-aos="fade-up">
+                        <h2>Pay Your Bill Now</h2>
+                        <p>Fast and secure bill payments</p>
+                    </div>
+                    
+                    <div class="form-section" data-aos="fade-up">
+                        <form id="billPaymentForm">
+                            <div class="mb-3">
+                                <label for="billType" class="form-label">Bill Type</label>
+                                <select class="form-select" id="billType" required>
+                                    <option value="" selected disabled>Select Bill Type</option>
+                                    <option value="electricity">Electricity</option>
+                                    <option value="water">Water</option>
+                                    <option value="mobile">Mobile / Landline</option>
+                                    <option value="internet">Internet / DTH</option>
+                                    <option value="creditcard">Credit Card</option>
+                                    <option value="gas">Gas / LPG</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="provider" class="form-label">Service Provider</label>
+                                <select class="form-select" id="provider" required>
+                                    <option value="" selected disabled>First Select Bill Type</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="accountNumber" class="form-label">Account / Consumer Number</label>
+                                <input type="text" class="form-control" id="accountNumber" placeholder="Enter your account or consumer number" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="amount" class="form-label">Bill Amount (₹)</label>
+                                <input type="number" class="form-control" id="amount" placeholder="Enter bill amount" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="customerName" class="form-label">Customer Name</label>
+                                <input type="text" class="form-control" id="customerName" placeholder="Enter your name" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="mobileNumber" class="form-label">Mobile Number</label>
+                                <input type="tel" class="form-control" id="mobileNumber" placeholder="Enter your mobile number" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                                    <label class="form-check-label" for="termsCheck">
+                                        I agree to the terms and conditions
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100">Proceed to Payment</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about our bill payment services</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto" data-aos="fade-up">
+                    <div class="accordion" id="billPaymentFAQ">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    What types of bills can I pay at your location?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#billPaymentFAQ">
+                                <div class="accordion-body">
+                                    You can pay various utility bills including electricity, water, gas, mobile/landline, internet/DTH, credit card bills, and more. We support most major service providers across India.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Do I need to bring my bill to make a payment?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#billPaymentFAQ">
+                                <div class="accordion-body">
+                                    While it's helpful to bring your bill for reference, it's not always necessary. You need to know your account/consumer number and the bill amount. For some providers, we can fetch the bill details using just your account number.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Is there a service fee for bill payment?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#billPaymentFAQ">
+                                <div class="accordion-body">
+                                    Yes, we charge a small convenience fee for bill payment services. The fee varies depending on the bill type and amount. The fee will be clearly displayed before you complete your payment.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    How soon will my payment be reflected in my account?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#billPaymentFAQ">
+                                <div class="accordion-body">
+                                    Most payments are processed instantly or within a few hours. However, some providers may take 1-2 business days to update your account. You will receive a payment confirmation receipt that you can use as proof of payment.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    Can I schedule recurring bill payments?
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#billPaymentFAQ">
+                                <div class="accordion-body">
+                                    Currently, we only offer one-time bill payments at our physical locations. You need to visit us each time you want to pay a bill. However, we are working on introducing recurring payment options in the future.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center" data-aos="zoom-in">
+                    <div class="cta-content">
+                        <h2>Ready to Pay Your Bills?</h2>
+                        <p>Visit our nearest location today or use our online form to get started!</p>
+                        <div class="cta-buttons mt-4">
+                            <a href="index.html#locations" class="btn btn-primary btn-lg">Find Nearest Location</a>
+                            <a href="#bill-payment-form" class="btn btn-outline-light btn-lg ms-2">Pay Bills Online</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4>Cash Checking Services</h4>
+                    <p>Your trusted partner for quick and secure financial services since 1995.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="check-cashing.html">Check Cashing</a></li>
+                        <li><a href="money-transfer.html">Money Transfers</a></li>
+                        <li><a href="bill-payment.html">Bill Payments</a></li>
+                        <li><a href="#">Currency Exchange</a></li>
+                        <li><a href="#">Payday Loans</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#locations">Locations</a></li>
+                        <li><a href="index.html#careers">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Financial Street, New Delhi, 110001</li>
+                        <li><i class="fas fa-phone"></i> +91 1234-567-890</li>
+                        <li><i class="fas fa-envelope"></i> info@cashcheckingservices.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 8:00 AM - 8:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="copyright">© 2023 Cash Checking Services. All rights reserved.</p>
+                </div>
+                <div class="col-md-6">
+                    <ul class="footer-bottom-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+ 
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // Initialize AOS animations
+    document.addEventListener('DOMContentLoaded', function() {
+        AOS.init({
+            duration: 800,
+            easing: 'ease',
+            once: true,
+            mirror: false
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - navbarHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const navbarToggler = document.querySelector('.navbar-toggler');
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarToggler.click();
+                    }
+                }
+            });
+        });
+        
+        // Dynamic service providers based on bill type selection
+        const billTypeSelect = document.getElementById('billType');
+        const providerSelect = document.getElementById('provider');
+        
+        if (billTypeSelect && providerSelect) {
+            // Service providers by bill type
+            const providers = {
+                electricity: [
+                    'BESCOM - Bangalore',
+                    'TATA Power - Delhi',
+                    'Adani Electricity - Mumbai',
+                    'MSEDCL - Maharashtra',
+                    'TNEB - Tamil Nadu',
+                    'UPPCL - Uttar Pradesh',
+                    'WBSEDCL - West Bengal'
+                ],
+                water: [
+                    'Delhi Jal Board',
+                    'Bangalore Water Supply',
+                    'Municipal Corporation of Greater Mumbai',
+                    'Chennai Metropolitan Water',
+                    'Hyderabad Metropolitan Water Supply'
+                ],
+                mobile: [
+                    'Jio',
+                    'Airtel',
+                    'Vodafone Idea',
+                    'BSNL',
+                    'MTNL',
+                    'Tata Teleservices'
+                ],
+                internet: [
+                    'Jio Fiber',
+                    'Airtel Xstream Fiber',
+                    'ACT Fibernet',
+                    'BSNL Broadband',
+                    'Tata Sky DTH',
+                    'Airtel DTH',
+                    'Dish TV',
+                    'Sun Direct'
+                ],
+                creditcard: [
+                    'HDFC Bank',
+                    'SBI Card',
+                    'ICICI Bank',
+                    'Axis Bank',
+                    'Kotak Mahindra Bank',
+                    'American Express',
+                    'Standard Chartered Bank',
+                    'RBL Bank'
+                ],
+                gas: [
+                    'Indane Gas (IOC)',
+                    'HP Gas',
+                    'Bharat Gas',
+                    'Mahanagar Gas',
+                    'Gujarat Gas',
+                    'Adani Gas',
+                    'IGL - Indraprastha Gas'
+                ]
+            };
+            
+            // Update service providers when bill type changes
+            billTypeSelect.addEventListener('change', function() {
+                const billType = this.value;
+                
+                // Clear current options
+                providerSelect.innerHTML = '';
+                
+                // Add default option
+                const defaultOption = document.createElement('option');
+                defaultOption.value = '';
+                defaultOption.disabled = true;
+                defaultOption.selected = true;
+                defaultOption.textContent = 'Select Service Provider';
+                providerSelect.appendChild(defaultOption);
+                
+                // Add relevant providers
+                if (providers[billType]) {
+                    providers[billType].forEach(provider => {
+                        const option = document.createElement('option');
+                        option.value = provider.toLowerCase().replace(/\s+/g, '');
+                        option.textContent = provider;
+                        providerSelect.appendChild(option);
+                    });
+                }
+            });
+        }
+        
+        // Bill Payment Form Submission
+        const billPaymentForm = document.getElementById('billPaymentForm');
+        
+        if (billPaymentForm) {
+            billPaymentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const billType = document.getElementById('billType').value;
+                const provider = document.getElementById('provider').value;
+                const accountNumber = document.getElementById('accountNumber').value;
+                const amount = document.getElementById('amount').value;
+                const customerName = document.getElementById('customerName').value;
+                const mobileNumber = document.getElementById('mobileNumber').value;
+                
+                // Calculate convenience fee (simplified example)
+                let convenienceFee = 0;
+                
+                switch (billType) {
+                    case 'electricity':
+                    case 'water':
+                        convenienceFee = Math.min(20, amount * 0.01); // 1% or max 20 rupees
+                        break;
+                    case 'mobile':
+                    case 'internet':
+                        convenienceFee = Math.min(10, amount * 0.01); // 1% or max 10 rupees
+                        break;
+                    case 'creditcard':
+                        convenienceFee = amount * 0.012; // 1.2%
+                        break;
+                    case 'gas':
+                        convenienceFee = 15; // Flat fee
+                        break;
+                    default:
+                        convenienceFee = 10; // Default fee
+                }
+                
+                // Format provider name for display
+                let providerName = document.getElementById('provider').options[document.getElementById('provider').selectedIndex].text;
+                
+                // Show payment confirmation modal with bootstrap
+                let modalHTML = `
+                <div class="modal fade" id="paymentConfirmModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header bg-light">
+                                <h5 class="modal-title">Confirm Payment Details</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Bill Type:</span>
+                                    <span class="fw-bold text-capitalize">${billType}</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Service Provider:</span>
+                                    <span class="fw-bold">${providerName}</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Account/Consumer Number:</span>
+                                    <span class="fw-bold">${accountNumber}</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Customer Name:</span>
+                                    <span class="fw-bold">${customerName}</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Mobile Number:</span>
+                                    <span class="fw-bold">${mobileNumber}</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Bill Amount:</span>
+                                    <span class="fw-bold">₹${parseFloat(amount).toFixed(2)}</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Convenience Fee:</span>
+                                    <span class="fw-bold">₹${convenienceFee.toFixed(2)}</span>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between">
+                                    <span class="fw-bold">Total Amount:</span>
+                                    <span class="fw-bold">₹${(parseFloat(amount) + convenienceFee).toFixed(2)}</span>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-primary" id="confirmPaymentBtn">Confirm Payment</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `;
+                
+                // Add modal to body
+                document.body.insertAdjacentHTML('beforeend', modalHTML);
+                
+                // Show the modal
+                const paymentModal = new bootstrap.Modal(document.getElementById('paymentConfirmModal'));
+                paymentModal.show();
+                
+                // Handle confirm payment button click
+                document.getElementById('confirmPaymentBtn').addEventListener('click', function() {
+                    paymentModal.hide();
+                    
+                    // Remove the modal from DOM after hiding
+                    document.getElementById('paymentConfirmModal').addEventListener('hidden.bs.modal', function() {
+                        this.remove();
+                    });
+                    
+                    // Show success message
+                    billPaymentForm.innerHTML = `
+                        <div class="text-center">
+                            <div class="mb-4">
+                                <i class="fas fa-check-circle text-success" style="font-size: 5rem;"></i>
+                            </div>
+                            <h3 class="text-success mb-3">Payment Successful!</h3>
+                            <p>Your payment of ₹${parseFloat(amount).toFixed(2)} to ${providerName} has been processed successfully.</p>
+                            <p>Transaction ID: <strong>${generateTransactionId()}</strong></p>
+                            <p>A confirmation has been sent to your mobile number.</p>
+                            <div class="mt-4">
+                                <a href="bill-payment.html" class="btn btn-primary">Pay Another Bill</a>
+                                <a href="index.html" class="btn btn-outline-primary ms-2">Back to Home</a>
+                            </div>
+                        </div>
+                    `;
+                });
+            });
+        }
+        
+        // Generate a random transaction ID
+        function generateTransactionId() {
+            const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = 'TXN';
+            for (let i = 0; i < 8; i++) {
+                result += characters.charAt(Math.floor(Math.random() * characters.length));
+            }
+            return result;
+        }
+        
+        // Highlight active links based on current page
+        const currentPage = window.location.pathname.split('/').pop();
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentPage || href.includes(currentPage)) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+
+    
+</body>
+</html>

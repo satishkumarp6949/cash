@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payday Loans | Cash Checking Services</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Your CSS stylesheet reference would go here -->
+</head>
+ 
+    <style>
+        /* Main Colors - 500 Rps note theme */
+        :root {
+            --primary-color: #2e6f2e;
+            --secondary-color: #4d8c4a;
+            --accent-color: #d4af37;
+            --light-color: #e9f5e9;
+            --dark-color: #1a3d1a;
+            --text-color: #333;
+            --bg-light: #f8f9fa;
+            --bg-dark: #343a40;
+        }
+        
+        /* Global Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: var(--dark-color);
+            font-weight: 600;
+            padding: 10px 25px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c69c22;
+            border-color: #c69c22;
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-outline-light {
+            color: white;
+            border-color: white;
+            font-weight: 600;
+        }
+        
+        .btn-outline-light:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-scrolled {
+            padding: 8px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Page Header Styles */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 120px 0 50px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/pattern.png');
+            opacity: 0.1;
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .breadcrumb {
+            background: transparent;
+            margin-top: 20px;
+        }
+        
+        .breadcrumb-item a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item a:hover {
+            color: white;
+        }
+        
+        .breadcrumb-item.active {
+            color: white;
+        }
+        
+        .breadcrumb-item+.breadcrumb-item::before {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Loan Info Section */
+        .loan-info-wrapper {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            height: 100%;
+        }
+        
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--light-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .info-icon i {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+        
+        .loan-info-wrapper h3 {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .loan-info-wrapper p {
+            margin-bottom: 20px;
+        }
+        
+        .loan-info-wrapper ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 25px;
+        }
+        
+        .loan-info-wrapper ul li {
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        .loan-info-wrapper ul li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        /* Loan Calculator */
+        .loan-calculator {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .loan-calculator h3 {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .loan-calculator .form-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+        
+        .form-control, .form-select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(46, 111, 46, 0.25);
+        }
+        
+        .form-range::-webkit-slider-thumb {
+            background: var(--primary-color);
+        }
+        
+        .form-range::-moz-range-thumb {
+            background: var(--primary-color);
+        }
+        
+        .form-range::-ms-thumb {
+            background: var(--primary-color);
+        }
+        
+        .calculator-result {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .result-label {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .result-value {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .total-row {
+            border-top: 2px solid var(--light-color);
+            padding-top: 10px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        /* Loan Steps */
+        .loan-steps {
+            position: relative;
+            margin-top: 50px;
+        }
+        
+        .step-line {
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--light-color);
+            z-index: 1;
+        }
+        
+        .loan-step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        .step-circle {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border: 3px solid var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        
+        .step-circle span {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .loan-step h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* Loan Types */
+        .loan-type-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            height: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .loan-type-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .loan-type-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .loan-type-card p {
+            margin-bottom: 20px;
+        }
+        
+        .loan-features {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 20px;
+        }
+        
+        .loan-features li {
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+        
+        .loan-features li::before {
+            content: '\f058';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        .loan-amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .loan-amount span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #666;
+        }
+        
+        /* Required Documents */
+        .document-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .document-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .document-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--light-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .document-icon i {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+        }
+        
+        .document-card h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .document-card p {
+            text-align: center;
+        }
+        
+        /* FAQ Section */
+        .accordion-item {
+            margin-bottom: 15px;
+            border: none;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .accordion-button {
+            font-weight: 600;
+            padding: 15px 20px;
+            color: var(--primary-color);
+            background-color: white;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            color: var(--primary-color);
+            background-color: var(--light-color);
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/pattern.png');
+            opacity: 0.1;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            padding: 30px;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 20px;
+        }
+        
+        .footer h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer h5 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .social-icons {
+            margin-top: 25px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .footer-contact {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-contact li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        .footer hr {
+            border-color: rgba(255, 255, 255, 0.1);
+            margin: 30px 0;
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0;
+        }
+        
+        .footer-bottom-links {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .footer-bottom-links li {
+            margin-left: 20px;
+        }
+        
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-bottom-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 991px) {
+            .section {
+                padding: 80px 0;
+            }
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            .cta-content h2 {
+                font-size: 2.2rem;
+            }
+            .footer-bottom-links {
+                justify-content: flex-start;
+                margin-top: 15px;
+            }
+            .footer-bottom-links li {
+                margin-left: 0;
+                margin-right: 20px;
+            }
+            .loan-info-wrapper {
+                margin-bottom: 30px;
+            }
+            .step-line {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .section {
+                padding: 60px 0;
+            }
+            .page-header {
+                padding: 100px 0 40px;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            .loan-info-wrapper, 
+            .loan-calculator {
+                padding: 25px;
+            }
+            .loan-type-card, 
+            .document-card {
+                margin-bottom: 30px;
+            }
+            .loan-step {
+                margin-bottom: 40px;
+            }
+        }
+        
+        @media (max-width: 450px) {
+            .section {
+                padding: 40px 0;
+            }
+            .page-header {
+                padding: 80px 0 30px;
+            }
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            .breadcrumb {
+                font-size: 0.9rem;
+            }
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+            .section-header p {
+                font-size: 1rem;
+            }
+            .loan-info-wrapper, 
+            .loan-calculator {
+                padding: 20px 15px;
+            }
+            .info-icon {
+                width: 50px;
+                height: 50px;
+            }
+            .info-icon i {
+                font-size: 1.5rem;
+            }
+            .loan-info-wrapper h3,
+            .loan-calculator h3 {
+                font-size: 1.4rem;
+            }
+            .form-control, .form-select {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+            .calculator-result {
+                padding: 15px;
+            }
+            .loan-amount {
+                font-size: 1.5rem;
+            }
+            .step-circle {
+                width: 60px;
+                height: 60px;
+            }
+            .step-circle span {
+                font-size: 1.5rem;
+            }
+            .loan-step h4 {
+                font-size: 1.2rem;
+            }
+            .document-icon {
+                width: 50px;
+                height: 50px;
+            }
+            .document-icon i {
+                font-size: 1.4rem;
+            }
+            .document-card h4 {
+                font-size: 1.2rem;
+            }
+            .accordion-button {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+            }
+            .cta-content {
+                padding: 20px 15px;
+            }
+            .cta-content h2 {
+                font-size: 1.6rem;
+            }
+            .cta-buttons .btn {
+                width: 100%;
+                margin: 5px 0 !important;
+            }
+        }
+        html,body{
+            overflow-x: hidden;
+        }
+    </style>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="Cash Checking Services Logo" height="40">
+                Cash Checking Services
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="currency.html">Rates</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#locations">Locations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <h1>Payday Loans</h1>
+                    <p>Quick cash solutions for unexpected expenses</p>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item"><a href="services.html">Services</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Payday Loans</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <div class="loan-info-wrapper">
+                        <div class="info-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h3>Short-Term Cash Solutions</h3>
+                        <p>Our payday loans are designed to help you bridge financial gaps between paychecks when unexpected expenses arise. Get quick access to cash with minimal documentation and a simple application process.</p>
+                        <p>These short-term loans provide immediate financial relief for emergency situations such as medical bills, car repairs, or other unforeseen expenses.</p>
+                        
+                        <h3 class="mt-4">Benefits of Our Payday Loans</h3>
+                        <ul>
+                            <li>Fast approval process, often within 30 minutes</li>
+                            <li>No credit check required for most loans</li>
+                            <li>Simple documentation and minimal paperwork</li>
+                            <li>Funds available immediately upon approval</li>
+                            <li>Flexible repayment options tailored to your pay schedule</li>
+                            <li>Transparent fee structure with no hidden charges</li>
+                        </ul>
+                        <a href="#loan-application" class="btn btn-primary">Apply Now</a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="loan-calculator">
+                        <h3>Loan Calculator</h3>
+                        <form id="loanCalculator">
+                            <div class="mb-3">
+                                <label for="loanAmount" class="form-label">Loan Amount (₹)</label>
+                                <input type="range" class="form-range" min="5000" max="50000" step="1000" id="loanAmountRange" value="15000">
+                                <input type="number" class="form-control" id="loanAmount" min="5000" max="50000" value="15000">
+                                <div class="form-text">Min: ₹5,000 - Max: ₹50,000</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="loanTerm" class="form-label">Loan Term (Days)</label>
+                                <select class="form-select" id="loanTerm">
+                                    <option value="7">7 days</option>
+                                    <option value="14">14 days</option>
+                                    <option value="21">21 days</option>
+                                    <option value="30" selected>30 days</option>
+                                </select>
+                            </div>
+                            
+                            <div class="calculator-result">
+                                <div class="result-row">
+                                    <div class="result-label">Loan Amount:</div>
+                                    <div class="result-value" id="calcLoanAmount">₹15,000</div>
+                                </div>
+                                <div class="result-row">
+                                    <div class="result-label">Fee (2% per week):</div>
+                                    <div class="result-value" id="calcFee">₹1,800</div>
+                                </div>
+                                <div class="result-row total-row">
+                                    <div class="result-label">Total Repayment:</div>
+                                    <div class="result-value" id="calcTotal">₹16,800</div>
+                                </div>
+                            </div>
+                        </form>
+                        <p class="text-center mt-3">
+                            <small>This is an estimate. Actual loan terms may vary.</small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loan Process Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>How Our Payday Loans Work</h2>
+                <p>Simple, straightforward process to get the cash you need</p>
+            </div>
+            
+            <div class="row mt-5 loan-steps">
+                <div class="step-line d-none d-md-block"></div>
+                
+                <div class="col-md-4 loan-step mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-circle">
+                        <span>1</span>
+                    </div>
+                    <h4>Apply</h4>
+                    <p>Visit any of our locations with your required documents and fill out a simple application form. It takes just 10-15 minutes.</p>
+                </div>
+                
+                <div class="col-md-4 loan-step mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-circle">
+                        <span>2</span>
+                    </div>
+                    <h4>Get Approved</h4>
+                    <p>Our team will review your application on the spot. Most loans are approved within 30 minutes with minimal verification.</p>
+                </div>
+                
+                <div class="col-md-4 loan-step mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-circle">
+                        <span>3</span>
+                    </div>
+                    <h4>Receive Cash</h4>
+                    <p>Once approved, you'll receive the loan amount in cash immediately. No waiting for bank transfers or deposits.</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4" data-aos="fade-up">
+                <a href="#loan-application" class="btn btn-primary">Apply Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loan Types -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Loan Options</h2>
+                <p>Choose the loan that fits your needs</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="loan-type-card">
+                        <h3>Standard Payday Loan</h3>
+                        <div class="loan-amount">₹5,000 - ₹15,000 <span>/ 14-30 days</span></div>
+                        <p>Our most popular option for small, short-term cash needs to cover unexpected expenses.</p>
+                        <ul class="loan-features">
+                            <li>Quick 30-minute approval process</li>
+                            <li>Minimal documentation required</li>
+                            <li>Repay on your next payday</li>
+                            <li>No collateral needed</li>
+                        </ul>
+                        <div class="text-center">
+                            <a href="#loan-application" class="btn btn-outline-primary">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="loan-type-card">
+                        <h3>Extended Payday Loan</h3>
+                        <div class="loan-amount">₹15,000 - ₹30,000 <span>/ 30-45 days</span></div>
+                        <p>A larger loan with more flexible repayment terms for those needing additional time or funds.</p>
+                        <ul class="loan-features">
+                            <li>Extended repayment period</li>
+                            <li>Option to pay in 2-3 installments</li>
+                            <li>Income verification required</li>
+                            <li>Reduced rates for returning customers</li>
+                        </ul>
+                        <div class="text-center">
+                            <a href="#loan-application" class="btn btn-outline-primary">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="loan-type-card">
+                        <h3>Premium Payday Loan</h3>
+                        <div class="loan-amount">₹30,000 - ₹50,000 <span>/ 30-60 days</span></div>
+                        <p>Our largest payday loan option for significant expenses with the most flexible terms.</p>
+                        <ul class="loan-features">
+                            <li>Highest available loan amounts</li>
+                            <li>Customizable repayment schedule</li>
+                            <li>Lower interest rate for regular customers</li>
+                            <li>Direct deposit verification required</li>
+                        </ul>
+                        <div class="text-center">
+                            <a href="#loan-application" class="btn btn-outline-primary">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Required Documents -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Required Documents</h2>
+                <p>What you'll need to apply for a payday loan</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="document-card">
+                        <div class="document-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <h4>Identification</h4>
+                        <p>Valid government-issued photo ID (Aadhaar Card, Passport, Driver's License)</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="document-card">
+                        <div class="document-icon">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <h4>Proof of Income</h4>
+                        <p>Recent pay stubs, bank statements, or income certificate from employer</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="document-card">
+                        <div class="document-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4>Address Proof</h4>
+                        <p>Utility bill, rental agreement, or any address verification document</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="document-card">
+                        <div class="document-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h4>Bank Details</h4>
+                        <p>Active bank account details or canceled check for verification</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <p>All documents should be original. We will make copies at our location.</p>
+                    <a href="contact.html" class="btn btn-outline-primary mt-3">Contact Us for More Information</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loan Application Form -->
+    <section id="loan-application" class="section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Apply for a Payday Loan</h2>
+                <p>Fill out the pre-application form below</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto" data-aos="fade-up">
+                    <div class="loan-info-wrapper">
+                        <form id="loanApplicationForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="fullName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="mobileNumber" class="form-label">Mobile Number</label>
+                                    <input type="tel" class="form-control" id="mobileNumber" placeholder="Enter your mobile number" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="emailAddress" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="emailAddress" placeholder="Enter your email address">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="panNumber" class="form-label">PAN Card Number</label>
+                                    <input type="text" class="form-control" id="panNumber" placeholder="Enter your PAN number" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="employmentType" class="form-label">Employment Type</label>
+                                    <select class="form-select" id="employmentType" required>
+                                        <option value="" selected disabled>Select employment type</option>
+                                        <option value="salaried">Salaried</option>
+                                        <option value="self-employed">Self-Employed</option>
+                                        <option value="business">Business Owner</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="monthlyIncome" class="form-label">Monthly Income (₹)</label>
+                                    <input type="number" class="form-control" id="monthlyIncome" placeholder="Enter your monthly income" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="requestedAmount" class="form-label">Requested Loan Amount (₹)</label>
+                                    <input type="number" class="form-control" id="requestedAmount" placeholder="Enter loan amount" min="5000" max="50000" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="loanPurpose" class="form-label">Loan Purpose</label>
+                                    <select class="form-select" id="loanPurpose" required>
+                                        <option value="" selected disabled>Select purpose</option>
+                                        <option value="medical">Medical Emergency</option>
+                                        <option value="education">Education Fees</option>
+                                        <option value="repairs">Home/Vehicle Repairs</option>
+                                        <option value="bills">Bill Payments</option>
+                                        <option value="travel">Travel</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Current Address</label>
+                                <textarea class="form-control" id="address" rows="3" placeholder="Enter your current address" required></textarea>
+                            </div>
+                            
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="termsCheck" required>
+                                <label class="form-check-label" for="termsCheck">I agree to the <a href="#">terms and conditions</a> and authorize Cash Checking Services to verify my information</label>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary">Submit Application</button>
+                            </div>
+                        </form>
+                        <div id="applicationStatus" class="mt-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about our payday loans</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto" data-aos="fade-up">
+                    <div class="accordion" id="paydayLoanFAQ">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    What is a payday loan?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#paydayLoanFAQ">
+                                <div class="accordion-body">
+                                    A payday loan is a short-term, small-amount loan designed to be repaid on your next payday. These loans are meant to cover unexpected expenses or financial emergencies that arise between paydays. Our payday loans range from ₹5,000 to ₹50,000 with repayment terms typically between 7 to 60 days.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    How long does the approval process take?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#paydayLoanFAQ">
+                                <div class="accordion-body">
+                                    Our approval process is quick and straightforward. Most applicants receive a decision within 30 minutes of submitting their application and required documents. If approved, you'll receive the cash immediately at our location. There's no waiting for bank transfers or deposits.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    What are the fees and interest rates?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#paydayLoanFAQ">
+                                <div class="accordion-body">
+                                    Our fee structure is transparent and straightforward. We charge a fee of approximately 2% per week of the loan amount. For example, a ₹10,000 loan for two weeks would have a fee of about ₹400. This is a simplified example, and actual fees may vary based on your specific loan terms and amount. All fees are clearly disclosed before you sign the loan agreement.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    What happens if I can't repay on time?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#paydayLoanFAQ">
+                                <div class="accordion-body">
+                                    We understand that financial situations can change. If you anticipate difficulty repaying your loan on the due date, contact us as soon as possible. We can work with you to explore options such as a repayment plan or loan extension. However, additional fees may apply for extended repayment periods. It's important to communicate with us proactively to avoid late fees and negative impacts.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    Can I get a payday loan with bad credit?
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#paydayLoanFAQ">
+                                <div class="accordion-body">
+                                    Yes, you can still qualify for a payday loan even with bad credit. We focus more on your current employment status and income rather than credit history. As long as you have a steady source of income, valid identification, and meet our basic requirements, you can apply for a payday loan regardless of your credit score.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center" data-aos="zoom-in">
+                    <div class="cta-content">
+                        <h2>Need Cash Quickly?</h2>
+                        <p>Visit any of our locations today with your documents to apply for a payday loan</p>
+                        <div class="cta-buttons mt-4">
+                            <a href="index.html#locations" class="btn btn-primary btn-lg">Find Nearest Location</a>
+                            <a href="#loan-application" class="btn btn-outline-light btn-lg ms-2">Apply Online</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4>Cash Checking Services</h4>
+                    <p>Your trusted partner for quick and secure financial services since 1995.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="check-cashing.html">Check Cashing</a></li>
+                        <li><a href="money-transfer.html">Money Transfers</a></li>
+                        <li><a href="bill-payment.html">Bill Payments</a></li>
+                        <li><a href="currency-exchange.html">Currency Exchange</a></li>
+                        <li><a href="payday-loans.html">Payday Loans</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5>Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="about-us.html">About Us</a></li>
+                        <li><a href="index.html#locations">Locations</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Financial Street, New Delhi, 110001</li>
+                        <li><i class="fas fa-phone"></i> +91 1234-567-890</li>
+                        <li><i class="fas fa-envelope"></i> info@cashcheckingservices.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 8:00 AM - 8:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="copyright">© 2023 Cash Checking Services. All rights reserved.</p>
+                </div>
+                <div class="col-md-6">
+                    <ul class="footer-bottom-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize AOS animations
+        AOS.init({
+            duration: 800,
+            easing: 'ease',
+            once: true,
+            mirror: false
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - navbarHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const navbarToggler = document.querySelector('.navbar-toggler');
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarToggler.click();
+                    }
+                }
+            });
+        });
+        
+        // Loan calculator functionality
+        const loanAmountRange = document.getElementById('loanAmountRange');
+        const loanAmount = document.getElementById('loanAmount');
+        const loanTerm = document.getElementById('loanTerm');
+        const calcLoanAmount = document.getElementById('calcLoanAmount');
+        const calcFee = document.getElementById('calcFee');
+        const calcTotal = document.getElementById('calcTotal');
+        
+        // Sync range slider and input field
+        if (loanAmountRange && loanAmount) {
+            loanAmountRange.addEventListener('input', function() {
+                loanAmount.value = this.value;
+                updateCalculation();
+            });
+            
+            loanAmount.addEventListener('input', function() {
+                if (this.value < 5000) {
+                    this.value = 5000;
+                } else if (this.value > 50000) {
+                    this.value = 50000;
+                }
+                loanAmountRange.value = this.value;
+                updateCalculation();
+            });
+        }
+        
+        // Update calculation when loan term changes
+        if (loanTerm) {
+            loanTerm.addEventListener('change', updateCalculation);
+        }
+        
+        // Calculate loan fee and total
+        function updateCalculation() {
+            if (!loanAmount || !loanTerm || !calcLoanAmount || !calcFee || !calcTotal) return;
+            
+            const amount = parseInt(loanAmount.value);
+            const term = parseInt(loanTerm.value);
+            
+            // Fee is 2% per week
+            const weeklyRate = 0.02;
+            const weeks = Math.ceil(term / 7);
+            const fee = amount * weeklyRate * weeks;
+            const total = amount + fee;
+            
+            calcLoanAmount.textContent = '₹' + amount.toLocaleString('en-IN');
+            calcFee.textContent = '₹' + fee.toLocaleString('en-IN');
+            calcTotal.textContent = '₹' + total.toLocaleString('en-IN');
+        }
+        
+        // Initialize calculation
+        updateCalculation();
+        
+        // Loan application form submission
+        const loanApplicationForm = document.getElementById('loanApplicationForm');
+        const applicationStatus = document.getElementById('applicationStatus');
+        
+        if (loanApplicationForm && applicationStatus) {
+            loanApplicationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show loading state
+                applicationStatus.innerHTML = `
+                    <div class="alert alert-info">
+                        <i class="fas fa-spinner fa-spin me-2"></i>
+                        Processing your application...
+                    </div>
+                `;
+                
+                // Simulate form submission with a delay
+                setTimeout(function() {
+                    // Get form values for validation
+                    const fullName = document.getElementById('fullName').value;
+                    const mobileNumber = document.getElementById('mobileNumber').value;
+                    const panNumber = document.getElementById('panNumber').value;
+                    const monthlyIncome = parseFloat(document.getElementById('monthlyIncome').value);
+                    const requestedAmount = parseFloat(document.getElementById('requestedAmount').value);
+                    
+                    // Simple validation example (you can add more complex validation)
+                    if (!fullName || !mobileNumber || !panNumber) {
+                        applicationStatus.innerHTML = `
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-circle me-2"></i>
+                                Please fill in all required fields.
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    // Check if requested amount is within limits
+                    if (requestedAmount < 5000 || requestedAmount > 50000) {
+                        applicationStatus.innerHTML = `
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-circle me-2"></i>
+                                Requested loan amount must be between ₹5,000 and ₹50,000.
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    // Check if monthly income is sufficient (example: income should be at least 3 times the loan amount)
+                    if (monthlyIncome < requestedAmount * 0.3) {
+                        applicationStatus.innerHTML = `
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                Your income may not meet our minimum requirements for the requested loan amount. Please visit our branch for further discussion.
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    // Show success message if all validation passes
+                    applicationStatus.innerHTML = `
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <strong>Application Submitted Successfully!</strong>
+                            <p class="mb-0 mt-2">Your application has been received. One of our representatives will contact you shortly to guide you through the next steps. Your reference number is: <strong>PL-${generateReferenceNumber()}</strong></p>
+                        </div>
+                    `;
+                    
+                    // Reset the form
+                    loanApplicationForm.reset();
+                    
+                }, 2000);
+            });
+        }
+        
+        // Generate a random reference number
+        function generateReferenceNumber() {
+            return Math.floor(100000 + Math.random() * 900000);
+        }
+        
+        // Loan step animation
+        const loanSteps = document.querySelectorAll('.loan-step');
+        
+        loanSteps.forEach(step => {
+            step.addEventListener('mouseenter', function() {
+                const stepCircle = this.querySelector('.step-circle');
+                if (stepCircle) {
+                    stepCircle.style.backgroundColor = 'var(--primary-color)';
+                    stepCircle.style.transform = 'scale(1.1)';
+                    
+                    const span = stepCircle.querySelector('span');
+                    if (span) span.style.color = 'white';
+                }
+            });
+            
+            step.addEventListener('mouseleave', function() {
+                const stepCircle = this.querySelector('.step-circle');
+                if (stepCircle) {
+                    stepCircle.style.backgroundColor = 'white';
+                    stepCircle.style.transform = 'scale(1)';
+                    
+                    const span = stepCircle.querySelector('span');
+                    if (span) span.style.color = 'var(--primary-color)';
+                }
+            });
+        });
+        
+        // Loan type cards hover effects
+        const loanTypeCards = document.querySelectorAll('.loan-type-card');
+        
+        loanTypeCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const amount = this.querySelector('.loan-amount');
+                if (amount) {
+                    amount.style.color = 'var(--primary-color)';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const amount = this.querySelector('.loan-amount');
+                if (amount) {
+                    amount.style.color = 'var(--accent-color)';
+                }
+            });
+        });
+        
+        // Document card hover effects
+        const documentCards = document.querySelectorAll('.document-card');
+        
+        documentCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('.document-icon');
+                if (icon) {
+                    icon.style.backgroundColor = 'var(--primary-color)';
+                    
+                    const i = icon.querySelector('i');
+                    if (i) i.style.color = 'white';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const icon = this.querySelector('.document-icon');
+                if (icon) {
+                    icon.style.backgroundColor = 'var(--light-color)';
+                    
+                    const i = icon.querySelector('i');
+                    if (i) i.style.color = 'var(--primary-color)';
+                }
+            });
+        });
+        
+        // Highlight active links based on current page
+        const currentPage = window.location.pathname.split('/').pop();
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentPage || href.includes(currentPage)) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+
+
+    <!-- Scripts would go here -->
+</body>
+</html>
